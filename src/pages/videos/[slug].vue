@@ -11,9 +11,10 @@ import { useArchiveBack } from '@/utils/archive-back'
 import { contentDate, contentDateText } from '@/utils/content-date'
 import { videoNumberLabel } from '@/utils/video'
 
-defineProps<Props>()
+const props = defineProps<Props>()
 
 const backTo = useArchiveBack('/videos')
+const hasBody = computed(() => Boolean(props.video?.html?.trim()))
 </script>
 
 <template>
@@ -104,7 +105,7 @@ const backTo = useArchiveBack('/videos')
                 <TagList :tags="video.tags" size="md" class="mt-6 items-center" />
             </header>
 
-            <section class="my-10 space-y-8">
+            <section v-if="isYisiSeries || hasBody" class="my-10 space-y-8">
                 <SiteLink
                     v-if="isYisiSeries"
                     to="/series/yisi"
@@ -120,7 +121,7 @@ const backTo = useArchiveBack('/videos')
                     <IconRoute aria-hidden="true" class="size-5 shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary" />
                 </SiteLink>
 
-                <article class="min-w-0 border-t border-default pt-7">
+                <article v-if="hasBody" class="min-w-0 border-t border-default pt-7">
                     <h2 class="mb-6 text-lg leading-[1.4] font-bold lg:text-xl">
                         节目说明
                     </h2>
@@ -128,7 +129,7 @@ const backTo = useArchiveBack('/videos')
                 </article>
             </section>
 
-            <nav aria-label="相邻节目" class="mb-20 grid border-y border-default" :class="previousVideo && nextVideo ? 'md:grid-cols-2' : ''">
+            <nav aria-label="相邻节目" class="mb-20 grid border-y border-default" :class="[previousVideo && nextVideo ? 'md:grid-cols-2' : '', !(isYisiSeries || hasBody) && 'mt-10']">
                 <SiteLink
                     v-if="previousVideo"
                     :to="previousVideo.path"
