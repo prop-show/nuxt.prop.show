@@ -14,6 +14,8 @@ defineProps<Props>()
 
         <VideoArchiveFilters
             :categories
+            :category-counts="categoryCounts"
+            :video-total="videoTotal"
             :tags
             :active-category="activeCategory"
             :active-tag="activeTag"
@@ -26,13 +28,19 @@ defineProps<Props>()
                 <UiSkeleton class="h-4 w-28" />
             </div>
 
-            <div>
-                <div v-for="index in 5" :key="index" class="space-y-3 border-b border-default py-7">
-                    <UiSkeleton class="h-8 w-3/5" />
-                    <UiSkeleton class="h-4 w-40" />
-                    <UiSkeleton class="h-5 w-full" />
-                    <UiSkeleton class="h-5 w-4/5" />
-                    <UiSkeleton class="h-4 w-32" />
+            <div class="border-y border-default">
+                <div v-for="index in 5" :key="index" class="grid gap-x-6 gap-y-3 border-b border-default py-7 last:border-b-0 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:items-start">
+                    <div class="flex items-baseline gap-1.5 sm:flex-col sm:gap-1 sm:pt-0.5">
+                        <UiSkeleton class="h-8 w-10" />
+                        <UiSkeleton class="h-3 w-4" />
+                    </div>
+                    <div class="space-y-3">
+                        <UiSkeleton class="h-8 w-3/5" />
+                        <UiSkeleton class="h-4 w-40" />
+                        <UiSkeleton class="h-5 w-full" />
+                        <UiSkeleton class="h-5 w-4/5" />
+                        <UiSkeleton class="h-4 w-32" />
+                    </div>
                 </div>
             </div>
         </section>

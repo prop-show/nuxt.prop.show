@@ -59,7 +59,7 @@ const currentYear = new Date().getFullYear()
             </nav>
         </div>
 
-        <div class="mt-10 space-y-3 text-[13px] leading-6 text-muted">
+        <div class="mt-10 flex flex-col gap-2 border-t border-default pt-5 text-[13px] leading-6 text-muted md:flex-row md:items-center md:justify-between">
             <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
                 <span>© {{ currentYear }} prop.show</span>
                 <SiteLink to="/design-assets" class="inline-flex min-h-11 items-center outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring">

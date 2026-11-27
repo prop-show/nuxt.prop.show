@@ -12,30 +12,30 @@ defineProps<{
 <template>
     <SiteLink
         :to="work.path"
-        class="group grid gap-5 border-b border-default py-7 outline-none transition-colors last:border-b-0 hover:bg-elevated/55 focus-visible:bg-elevated/55 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring lg:grid-cols-[minmax(0,1fr)_auto_1.25rem] lg:items-center"
+        class="studio-card group flex min-w-0 flex-col justify-between bg-elevated/55 p-6 outline-none hover:bg-elevated focus-visible:ring-2 focus-visible:ring-ring sm:p-7"
     >
         <div class="min-w-0">
-            <h3 class="text-[22px] leading-[1.4] font-bold text-highlighted transition-colors group-hover:text-primary">
-                {{ work.title }}
-            </h3>
-            <p class="mt-2 truncate text-[13px] leading-6 text-muted">
+            <p class="text-[13px] leading-6 text-muted">
                 {{ work.type }}
             </p>
-            <p class="mt-2 line-clamp-2 text-base leading-7 text-muted">
+            <h3 class="mt-1.5 text-xl leading-[1.4] font-bold text-highlighted transition-colors group-hover:text-primary sm:text-[22px]">
+                {{ work.title }}
+            </h3>
+            <p class="mt-2.5 line-clamp-2 text-base leading-7 text-muted">
                 {{ work.description }}
             </p>
 
-            <TagList v-if="work.tags?.length" :tags="work.tags.filter(tag => tag !== work.type)" :limit="4" class="mt-3" />
+            <TagList v-if="work.tags?.length" :tags="work.tags.filter(tag => tag !== work.type)" :limit="4" class="mt-4" />
         </div>
 
-        <div class="min-w-0 lg:max-w-[16rem]">
-            <div v-if="creator" class="flex items-center gap-3">
-                <CreatorAvatar :creator="creator" />
+        <div class="mt-6 flex items-center justify-between gap-4 border-t border-default pt-4">
+            <div v-if="creator" class="flex min-w-0 items-center gap-3">
+                <CreatorAvatar :creator="creator" size="sm" class="shrink-0" />
                 <div class="min-w-0">
                     <div class="truncate text-sm font-medium text-highlighted">
                         {{ creator.name }}
                     </div>
-                    <div class="mt-0.5 truncate text-[13px] leading-6 text-muted">
+                    <div class="truncate text-[13px] text-muted">
                         {{ creator.role }}
                     </div>
                 </div>
@@ -44,10 +44,8 @@ defineProps<{
                 <IconUserQuestion aria-hidden="true" class="size-5" />
                 未知作者
             </div>
-        </div>
 
-        <div class="hidden text-muted transition-colors group-hover:text-primary lg:block">
-            <IconArrowRight aria-hidden="true" class="size-5 transition-transform group-hover:translate-x-1" />
+            <IconArrowRight aria-hidden="true" class="size-5 shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary" />
         </div>
     </SiteLink>
 </template>

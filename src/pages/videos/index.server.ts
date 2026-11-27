@@ -12,6 +12,7 @@ export interface Props {
     latestVideo: Video | null
     pending: boolean
     categories: string[]
+    categoryCounts: Record<string, number>
     /** 标签及其在当前分类下的命中数，按命中数倒序。 */
     tags: { name: string, count: number }[]
     seriesCount: number
@@ -48,11 +49,16 @@ export const loader = defineHandler((c): Props => {
     const requested = /^\d+$/.test(rawPage) && Number.isSafeInteger(Number(rawPage)) ? Number(rawPage) : 1
     const currentPage = Math.min(Math.max(1, requested), Math.max(1, Math.ceil(filteredVideos.length / pageSize)))
 
+    const categoryCounts: Record<string, number> = {}
+    for (const video of videos)
+        categoryCounts[video.category] = (categoryCounts[video.category] ?? 0) + 1
+
     return {
         videoTotal: videos.length,
         latestVideo: videos[0] ?? null,
         pending: false,
-        categories: [...new Set(videos.map(video => video.category))],
+        categories: Object.keys(categoryCounts),
+        categoryCounts,
         tags: tagCounts(activeCategory),
         seriesCount: videos.filter(video => video.series === seriesConfig.yisi.name).length,
         activeCategory,

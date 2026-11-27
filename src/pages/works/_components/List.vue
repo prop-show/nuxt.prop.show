@@ -19,12 +19,12 @@ const creatorsByKey = computed(() => new Map(
             作品列表
         </h2>
         <SectionHeading>
-            <span class="text-sm text-muted tabular-nums">
+            <span class="font-mono text-sm text-muted tabular-nums">
                 共 {{ total }} 件
             </span>
         </SectionHeading>
 
-        <TransitionGroup name="archive" tag="div" class="overflow-hidden border-y border-default">
+        <TransitionGroup name="archive" tag="div" class="grid gap-5 md:grid-cols-2">
             <WorkCard
                 v-for="work in works"
                 :key="work.stem"

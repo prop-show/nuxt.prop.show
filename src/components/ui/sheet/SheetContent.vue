@@ -38,7 +38,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
       data-slot="sheet-content"
       :data-side="side"
       :class="cn(
-        'bg-background fixed z-50 flex flex-col gap-4 shadow-lg max-h-dvh overflow-y-auto',
+        'bg-default fixed z-50 flex flex-col gap-0 max-h-dvh overflow-y-auto',
         side === 'right'
           && 'inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm',
         side === 'left'
@@ -53,9 +53,9 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
       <slot />
 
       <DialogClose
-        class="ring-offset-background focus:ring-ring data-[state=open]:bg-secondary absolute top-2 right-2 inline-flex size-11 items-center justify-center rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none"
+        class="focus-visible:ring-ring absolute top-3.5 right-4 inline-flex size-11 items-center justify-center text-muted outline-none transition-colors hover:bg-elevated hover:text-highlighted focus-visible:ring-2 disabled:pointer-events-none sm:right-6"
       >
-        <IconX class="size-4" />
+        <IconX class="size-5" aria-hidden="true" />
         <span class="sr-only">关闭导航菜单</span>
       </DialogClose>
     </DialogContent>

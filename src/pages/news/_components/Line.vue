@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { News } from '@/content'
+import IconArrowRight from '~icons/tabler/arrow-right'
 import { contentDate, contentDateText } from '@/utils/content-date'
 
 defineProps<{
@@ -9,12 +10,12 @@ defineProps<{
 </script>
 
 <template>
-    <section class="mt-10 mb-8 md:mt-16 md:mb-10" aria-label="速报列表">
+    <section class="mt-8 mb-8 md:mt-10 md:mb-10" aria-label="速报列表">
         <h2 class="sr-only">
             速报列表
         </h2>
         <SectionHeading>
-            <span class="text-sm text-muted tabular-nums">
+            <span class="font-mono text-sm text-muted tabular-nums">
                 共 {{ total }} 条
             </span>
         </SectionHeading>
@@ -24,26 +25,30 @@ defineProps<{
                 v-for="item in news"
                 :key="item.stem"
                 :to="item.path"
-                class="content-link group block border-b border-default py-7 outline-none transition-colors last:border-b-0 hover:bg-elevated/55 focus-visible:bg-elevated/55 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                class="content-link group grid gap-y-2 border-b border-default py-6 outline-none transition-colors last:border-b-0 hover:bg-elevated/45 focus-visible:bg-elevated/45 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:grid-cols-[7.5rem_minmax(0,1fr)_1.25rem] sm:items-baseline sm:gap-x-6 sm:py-7"
             >
-                <p class="text-[13px] leading-6 text-muted">
-                    <time :datetime="contentDate(item.date)?.toISOString()" class="tabular-nums">
-                        {{ contentDateText(item.date) }}
-                    </time>
-                    <template v-if="item.kind">
-                        <span class="mx-2" aria-hidden="true">·</span>
-                        {{ item.kind }}
-                    </template>
-                </p>
+                <time :datetime="contentDate(item.date)?.toISOString()" class="font-mono text-[13px] leading-6 text-muted tabular-nums">
+                    {{ contentDateText(item.date) }}
+                </time>
 
-                <div class="mt-2 min-w-0">
-                    <h3 class="text-[22px] leading-[1.4] font-bold text-highlighted transition-colors group-hover:text-primary">
-                        {{ item.title }}
-                    </h3>
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                        <span
+                            v-if="item.kind"
+                            class="inline-flex shrink-0 items-center bg-primary px-2 py-0.5 text-xs font-bold text-black"
+                        >
+                            {{ item.kind }}
+                        </span>
+                        <h3 class="min-w-0 text-xl leading-[1.4] font-bold text-highlighted transition-colors group-hover:text-primary sm:text-[22px]">
+                            {{ item.title }}
+                        </h3>
+                    </div>
                     <p v-if="item.description" class="mt-2 line-clamp-2 text-base leading-7 text-muted">
                         {{ item.description }}
                     </p>
                 </div>
+
+                <IconArrowRight aria-hidden="true" class="hidden size-4 shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary sm:block" />
             </SiteLink>
         </div>
     </section>

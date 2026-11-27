@@ -1,9 +1,14 @@
 <script setup lang="ts">
 import { useRouter } from '@void/vue'
+import IconChevronDown from '~icons/tabler/chevron-down'
+import IconTag from '~icons/tabler/tag'
+import IconX from '~icons/tabler/x'
 import { resolveLink } from '@/navigation'
 
 const props = defineProps<{
     categories: string[]
+    categoryCounts: Record<string, number>
+    videoTotal: number
     tags: { name: string, count: number }[]
     activeCategory?: string
     activeTag?: string
@@ -24,7 +29,7 @@ onMounted(() => {
 
     sessionStorage.removeItem(focusKey)
     const target = pending === 'none'
-        ? document.querySelector<HTMLElement>('details.group\\/tags summary')
+        ? document.querySelector<HTMLElement>('[data-tag-toggle]')
         : document.querySelector<HTMLElement>(`[data-tag="${CSS.escape(pending)}"]`)
     target?.focus()
 })
@@ -54,89 +59,111 @@ function applyFilter(type: 'category' | 'tag', value?: string) {
 </script>
 
 <template>
-    <section>
+    <section aria-label="视频筛选">
         <SiteLink
             to="/series/yisi"
-            class="mb-4 inline-flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-sm outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
+            class="studio-card group mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 bg-elevated/55 px-5 py-3.5 text-sm outline-none hover:bg-elevated focus-visible:ring-2 focus-visible:ring-ring"
         >
-            <span class="text-[13px] text-muted">系列</span>
-            <span class="min-w-0">
-                乙巳：从零构建完整产品
+            <span class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span class="inline-flex items-center gap-2 text-[13px] text-muted">
+                    <span class="inline-block size-2 bg-primary ring-1 ring-black/15 dark:ring-0" aria-hidden="true" />
+                    专题实战系列
+                </span>
+                <span class="min-w-0 font-bold text-highlighted transition-colors group-hover:text-primary">
+                    乙巳：从零构建完整产品
+                </span>
             </span>
-            <span class="whitespace-nowrap text-[13px] text-muted">{{ seriesCount }} 集 →</span>
+            <span class="whitespace-nowrap font-mono text-[13px] tabular-nums text-muted transition-colors group-hover:text-highlighted">{{ seriesCount }} 集 →</span>
         </SiteLink>
 
-        <div>
-            <div class="flex flex-col gap-2 py-2 sm:flex-row sm:items-start sm:gap-4">
-                <div class="py-3 text-[13px] text-muted sm:shrink-0">
-                    分类
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    <button
-                        type="button"
-                        class="filter-control border px-3 py-1.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        :aria-pressed="!activeCategory"
-                        :class="!activeCategory ? 'border-primary bg-primary text-black' : 'border-default text-muted hover:bg-elevated hover:text-highlighted'"
-                        @click="applyFilter('category')"
-                    >
-                        全部分类
-                    </button>
-                    <button
-                        v-for="category in categories"
-                        :key="category"
-                        type="button"
-                        class="filter-control border px-3 py-1.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        :aria-pressed="category === activeCategory"
-                        :class="category === activeCategory ? 'border-primary bg-primary text-black' : 'border-default text-muted hover:bg-elevated hover:text-highlighted'"
-                        @click="applyFilter('category', category === activeCategory ? undefined : category)"
-                    >
-                        {{ category }}
-                    </button>
-                </div>
+        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-default">
+            <div class="flex flex-wrap items-center gap-x-1 sm:gap-x-2" role="group" aria-label="按分类筛选">
+                <button
+                    type="button"
+                    class="relative -mb-px inline-flex min-h-11 items-center gap-1.5 px-2.5 text-sm outline-none transition-colors first:pl-0 focus-visible:ring-2 focus-visible:ring-ring"
+                    :aria-pressed="!activeCategory"
+                    :class="!activeCategory ? 'font-bold text-highlighted' : 'text-muted hover:text-highlighted'"
+                    @click="applyFilter('category')"
+                >
+                    <span>全部</span>
+                    <span class="font-mono text-xs tabular-nums" :class="!activeCategory ? 'text-highlighted/70' : 'text-muted/70'">{{ videoTotal }}</span>
+                    <span v-if="!activeCategory" class="pointer-events-none absolute right-2.5 bottom-0 left-0 h-[3px] bg-primary" aria-hidden="true" />
+                </button>
+
+                <button
+                    v-for="category in categories"
+                    :key="category"
+                    type="button"
+                    class="relative -mb-px inline-flex min-h-11 items-center gap-1.5 px-2.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
+                    :aria-pressed="category === activeCategory"
+                    :class="category === activeCategory ? 'font-bold text-highlighted' : 'text-muted hover:text-highlighted'"
+                    @click="applyFilter('category', category === activeCategory ? undefined : category)"
+                >
+                    <span>{{ category }}</span>
+                    <span class="font-mono text-xs tabular-nums" :class="category === activeCategory ? 'text-highlighted/70' : 'text-muted/70'">{{ categoryCounts[category] ?? 0 }}</span>
+                    <span v-if="category === activeCategory" class="pointer-events-none absolute inset-x-2.5 bottom-0 h-[3px] bg-primary" aria-hidden="true" />
+                </button>
             </div>
 
-            <details class="group/tags" :open="tagsOpen" @toggle="tagsOpen = ($event.target as HTMLDetailsElement).open">
-                <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
-                    <span class="flex flex-wrap items-center gap-3">
-                        <span class="text-[13px] text-muted">标签</span>
-                        <span v-if="activeTag" class="border border-primary bg-primary px-2 py-0.5 text-[13px] text-black">{{ activeTag }}</span>
-                        <span v-else>全部标签</span>
-                    </span>
-                    <span class="text-[13px] text-muted group-open/tags:hidden">展开标签</span>
-                    <span class="hidden text-[13px] text-muted group-open/tags:inline">收起标签</span>
-                </summary>
-                <div class="flex flex-wrap gap-2 pb-4">
-                    <button
-                        type="button"
-                        class="filter-control border px-2.5 py-1 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        :aria-pressed="!activeTag"
-                        :class="!activeTag ? 'border-primary bg-primary text-black' : 'border-default text-muted hover:bg-elevated hover:text-highlighted'"
-                        @click="applyFilter('tag')"
-                    >
-                        全部标签
-                    </button>
-                    <button
-                        v-for="tag in tags"
-                        :key="tag.name"
-                        type="button"
-                        :data-tag="tag.name"
-                        :disabled="!tag.count && tag.name !== activeTag"
-                        class="filter-control border px-2.5 py-1 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-40"
-                        :aria-pressed="tag.name === activeTag"
-                        :class="tag.name === activeTag ? 'border-primary bg-primary text-black' : 'border-default text-muted hover:bg-elevated hover:text-highlighted'"
-                        @click="applyFilter('tag', tag.name === activeTag ? undefined : tag.name)"
-                    >
-                        {{ tag.name }}
-                        <span class="ml-1 text-[13px] tabular-nums opacity-60">({{ tag.count }})</span>
-                    </button>
-                </div>
-            </details>
+            <div class="flex items-center gap-x-3">
+                <SiteLink
+                    v-if="(activeCategory || activeTag) && resultCount"
+                    preserve-scroll
+                    to="/videos"
+                    class="inline-flex min-h-11 items-center gap-1 text-[13px] text-muted outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                    <IconX aria-hidden="true" class="size-3.5" />
+                    清除筛选
+                </SiteLink>
+
+                <button
+                    type="button"
+                    data-tag-toggle
+                    :aria-expanded="tagsOpen"
+                    aria-controls="video-tag-tray"
+                    class="inline-flex min-h-11 items-center gap-2 px-1 text-sm outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
+                    :class="tagsOpen || activeTag ? 'font-medium text-highlighted' : 'text-muted'"
+                    @click="tagsOpen = !tagsOpen"
+                >
+                    <IconTag aria-hidden="true" class="size-4" />
+                    <span>标签</span>
+                    <span v-if="activeTag" class="bg-primary px-1.5 py-0.5 text-xs font-bold text-black">{{ activeTag }}</span>
+                    <IconChevronDown aria-hidden="true" class="size-4 transition-transform" :class="tagsOpen ? 'rotate-180' : ''" />
+                </button>
+            </div>
         </div>
 
-        <div v-if="(activeCategory || activeTag) && resultCount" class="mt-4 flex justify-end text-sm text-muted">
-            <SiteLink preserve-scroll to="/videos" class="-my-3 inline-flex min-h-11 items-center outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring">
-                清除筛选
-            </SiteLink>
+        <div
+            v-if="tagsOpen"
+            id="video-tag-tray"
+            class="mt-3 bg-elevated/55 p-4 sm:p-5"
+        >
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="按标签筛选">
+                <button
+                    type="button"
+                    class="motion-button inline-flex min-h-10 items-center px-3 text-[13px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
+                    :aria-pressed="!activeTag"
+                    :class="!activeTag ? 'bg-primary font-semibold text-black' : 'bg-default text-toned hover:text-highlighted'"
+                    @click="applyFilter('tag')"
+                >
+                    全部标签
+                </button>
+                <button
+                    v-for="tag in tags"
+                    :key="tag.name"
+                    type="button"
+                    :data-tag="tag.name"
+                    :disabled="!tag.count && tag.name !== activeTag"
+                    class="motion-button inline-flex min-h-10 items-center gap-1.5 px-3 text-[13px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-35"
+                    :aria-pressed="tag.name === activeTag"
+                    :class="tag.name === activeTag ? 'bg-primary font-semibold text-black' : 'bg-default text-toned hover:text-highlighted'"
+                    @click="applyFilter('tag', tag.name === activeTag ? undefined : tag.name)"
+                >
+                    <span>{{ tag.name }}</span>
+                    <span class="font-mono text-xs tabular-nums" :class="tag.name === activeTag ? 'text-black/70' : 'text-muted'">{{ tag.count }}</span>
+                    <IconX v-if="tag.name === activeTag" aria-hidden="true" class="size-3.5" />
+                </button>
+            </div>
         </div>
     </section>
 </template>

@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import type { Creator } from '@/content'
+import type { Creator, Work } from '@/content'
+import IconX from '~icons/tabler/x'
 
-defineProps<{
+const props = defineProps<{
     creators: readonly Creator[]
+    works: readonly Work[]
     activeAuthor?: string
     resultCount: number
 }>()
@@ -10,45 +12,58 @@ defineProps<{
 function creatorKey(creator: Creator) {
     return creator.stem.split('/').at(-1) || creator.stem
 }
+
+const authorCounts = computed(() => {
+    const counts = new Map<string, number>()
+    for (const work of props.works)
+        counts.set(work.author, (counts.get(work.author) ?? 0) + 1)
+    return counts
+})
 </script>
 
 <template>
-    <section>
-        <div>
-            <div class="flex flex-col gap-2 py-2 sm:flex-row sm:items-start sm:gap-4">
-                <div class="py-3 text-[13px] text-muted sm:shrink-0">
-                    作者
-                </div>
+    <section aria-label="按作者筛选">
+        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-default">
+            <div class="flex flex-wrap items-center gap-x-2 sm:gap-x-3">
+                <SiteLink
+                    preserve-scroll
+                    to="/works"
+                    :aria-current="!activeAuthor ? 'true' : undefined"
+                    class="relative -mb-px inline-flex min-h-11 items-center gap-1.5 px-2.5 text-sm outline-none transition-colors first:pl-0 focus-visible:ring-2 focus-visible:ring-ring"
+                    :class="!activeAuthor ? 'font-bold text-highlighted' : 'text-muted hover:text-highlighted'"
+                >
+                    <span>全部成员</span>
+                    <span class="font-mono text-xs tabular-nums" :class="!activeAuthor ? 'text-highlighted/70' : 'text-muted/70'">{{ works.length }}</span>
+                    <span v-if="!activeAuthor" class="pointer-events-none absolute right-2.5 bottom-0 left-0 h-[3px] bg-primary" aria-hidden="true" />
+                </SiteLink>
 
-                <div class="flex flex-wrap gap-2">
-                    <SiteLink
-                        preserve-scroll
-                        to="/works"
-                        :aria-current="!activeAuthor ? 'true' : undefined"
-                        class="filter-control inline-flex items-center border px-3 py-1.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        :class="!activeAuthor ? 'border-primary bg-primary text-black' : 'border-default text-muted hover:bg-elevated hover:text-highlighted'"
-                    >
-                        全部成员
-                    </SiteLink>
-
-                    <SiteLink
-                        v-for="creator in creators"
-                        :key="creator.stem"
-                        :aria-current="activeAuthor === creatorKey(creator) ? 'true' : undefined"
-                        preserve-scroll
-                        :to="activeAuthor === creatorKey(creator) ? '/works' : { path: '/works', query: { author: creatorKey(creator) } }"
-                        class="filter-control inline-flex items-center gap-2 border px-3 py-1.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        :class="activeAuthor === creatorKey(creator) ? 'border-primary bg-primary text-black' : 'border-default text-muted hover:bg-elevated hover:text-highlighted'"
-                    >
-                        <CreatorAvatar :creator="creator" size="xs" />
-                        {{ creator.name }}
-                    </SiteLink>
-                </div>
+                <SiteLink
+                    v-for="creator in creators"
+                    :key="creator.stem"
+                    :aria-current="activeAuthor === creatorKey(creator) ? 'true' : undefined"
+                    preserve-scroll
+                    :to="activeAuthor === creatorKey(creator) ? '/works' : { path: '/works', query: { author: creatorKey(creator) } }"
+                    class="relative -mb-px inline-flex min-h-11 items-center gap-2 px-2.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
+                    :class="activeAuthor === creatorKey(creator) ? 'font-bold text-highlighted' : 'text-muted hover:text-highlighted'"
+                >
+                    <CreatorAvatar
+                        :creator="creator"
+                        size="xs"
+                        class="size-5 shrink-0"
+                    />
+                    <span>{{ creator.name }}</span>
+                    <span class="font-mono text-xs tabular-nums" :class="activeAuthor === creatorKey(creator) ? 'text-highlighted/70' : 'text-muted/70'">{{ authorCounts.get(creatorKey(creator)) ?? 0 }}</span>
+                    <span v-if="activeAuthor === creatorKey(creator)" class="pointer-events-none absolute inset-x-2.5 bottom-0 h-[3px] bg-primary" aria-hidden="true" />
+                </SiteLink>
             </div>
-        </div>
 
-        <div v-if="activeAuthor && resultCount" class="mt-4 flex justify-end text-sm text-muted">
-            <SiteLink v-if="activeAuthor" preserve-scroll to="/works" class="-my-3 inline-flex min-h-11 items-center outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring">
+            <SiteLink
+                v-if="activeAuthor && resultCount"
+                preserve-scroll
+                to="/works"
+                class="inline-flex min-h-11 items-center gap-1 text-[13px] text-muted outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
+            >
+                <IconX aria-hidden="true" class="size-3.5" />
                 清除筛选
             </SiteLink>
         </div>

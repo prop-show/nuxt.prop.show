@@ -14,10 +14,13 @@ const props = withDefaults(defineProps<{
     index?: boolean
     /** 目录分段，只用于回访定位。 */
     phases?: readonly { title: string, from: number, to: number }[]
+    /** 列表上方是否显示分段锚点导航（若页头已有路线图可关闭）。 */
+    showPhaseNav?: boolean
 }>(), {
     unit: '期',
     numbering: 'global',
     index: false,
+    showPhaseNav: true,
 })
 
 const groups = computed(() => {
@@ -44,12 +47,13 @@ const groups = computed(() => {
             </span>
         </SectionHeading>
 
-        <nav v-if="groups.length > 1" aria-label="课程分段" class="mb-4 flex flex-wrap items-center gap-x-5 text-sm text-muted">
+        <nav v-if="showPhaseNav && groups.length > 1" aria-label="课程分段" class="mb-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted">
+            <span class="text-[13px] text-dimmed">阶段</span>
             <a
                 v-for="(group, phaseIndex) in groups"
                 :key="group.title"
                 :href="`#phase-${phaseIndex}`"
-                class="inline-flex min-h-11 items-center outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
+                class="inline-flex min-h-11 items-center outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
             >
                 {{ group.title }}
             </a>
@@ -61,9 +65,13 @@ const groups = computed(() => {
                     v-if="group.title"
                     :id="`phase-${groupIndex}`"
                     :key="`phase-${groupIndex}`"
-                    class="scroll-mt-24 bg-elevated/40 py-2 text-[13px] text-muted"
+                    class="flex scroll-mt-24 items-center justify-between border-b border-default bg-elevated/45 py-2.5 text-[13px] font-semibold text-toned"
                 >
-                    {{ group.title }}
+                    <span class="flex items-center gap-2.5">
+                        <span class="font-mono text-xs font-normal text-muted tabular-nums">0{{ groupIndex + 1 }}</span>
+                        {{ group.title }}
+                    </span>
+                    <span class="font-mono font-normal tabular-nums text-muted">{{ group.videos.length }} {{ unit }}</span>
                 </div>
                 <VideoCard v-for="video in group.videos" :key="video.stem" :video="video" :numbering :index />
             </template>

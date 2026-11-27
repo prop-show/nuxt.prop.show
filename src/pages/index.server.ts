@@ -1,18 +1,22 @@
-import type { News, Video } from '@/content'
+import type { News, Video, Work } from '@/content'
 import { defineHandler, defineHead } from 'void'
 
 import { contentConfig, site } from '@/config'
 
-import { creators, news, videos } from '@/content'
+import { creators, news, videos, works } from '@/content'
+import { seriesConfig } from '@/series-config'
 import { seoHead } from '@/utils/seo'
 
 export interface Props {
     homeContent: {
         videoTotal: number
         newsTotal: number
+        workTotal: number
+        seriesTotal: number
         creatorTotal: number
         videos: Video[]
         news: News[]
+        works: Work[]
     }
 }
 
@@ -20,9 +24,12 @@ export const loader = defineHandler((): Props => ({
     homeContent: {
         videoTotal: videos.length,
         newsTotal: news.length,
+        workTotal: works.length,
+        seriesTotal: videos.filter(video => video.series === seriesConfig.yisi.name).length,
         creatorTotal: creators.length,
         videos: videos.slice(0, contentConfig.homeVideos),
         news: news.slice(0, contentConfig.homeNews),
+        works: works.slice(0, 3),
     },
 }))
 

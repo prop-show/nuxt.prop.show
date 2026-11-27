@@ -1,61 +1,140 @@
 <script setup lang="ts">
 import type { Video } from '@/content'
 import IconArrowRight from '~icons/tabler/arrow-right'
+import IconArrowUpRight from '~icons/tabler/arrow-up-right'
 import IconPlayerPlayFilled from '~icons/tabler/player-play-filled'
 import { seriesConfig } from '@/series-config'
+import { siteConfig } from '@/site-config'
 
-defineProps<{ video?: Video }>()
+const props = defineProps<{
+    video?: Video
+    videoTotal: number
+    newsTotal: number
+    workTotal: number
+    seriesTotal: number
+}>()
 
 const series = seriesConfig.yisi
+
+const quickPlatforms = computed(() => {
+    if (!props.video?.platforms)
+        return []
+    return siteConfig.platforms.flatMap((platform) => {
+        const href = props.video?.platforms?.[platform.key as keyof NonNullable<Video['platforms']>]
+        return href ? [{ ...platform, href }] : []
+    })
+})
+
+const episodeNumber = computed(() => props.video ? String(props.video.order).padStart(2, '0') : '--')
 </script>
 
 <template>
-    <header class="py-10 sm:py-14 lg:py-16">
-        <div class="mb-9 flex flex-col gap-4 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
-            <h1 class="max-w-3xl text-4xl leading-[1.15] font-bold tracking-tight sm:text-5xl lg:text-6xl">
-                前端实践，持续记录。
+    <header class="pt-6 pb-14 sm:pt-8 sm:pb-20">
+        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-default pb-4 text-[13px] text-muted">
+            <h1 class="flex items-center gap-2.5 font-medium text-highlighted">
+                <span class="inline-block size-2 shrink-0 bg-primary ring-1 ring-black/15 dark:ring-0" aria-hidden="true" />
+                前端独立频道 · 视频、速报与开源工具
             </h1>
-            <p class="max-w-xs text-base leading-7 text-muted">
-                开发者共创的视频与技术速报。<br>从真实项目中，找到下一步。
+            <p class="font-mono tabular-nums">
+                {{ videoTotal }} 期视频 · {{ newsTotal }} 条速报 · {{ workTotal }} 件作品
             </p>
         </div>
 
-        <article v-if="video" class="grid overflow-hidden bg-primary text-black lg:grid-cols-[minmax(0,1fr)_20rem]">
-            <div class="min-w-0 p-6 sm:p-10 lg:p-12">
-                <p class="mb-5 text-sm font-medium text-black/70">
-                    最新节目 · {{ video.category }}
-                </p>
-                <h2 class="max-w-3xl text-3xl leading-[1.2] font-bold tracking-tight sm:text-4xl lg:text-5xl">
-                    <SiteLink :to="video.path" class="outline-none hover:underline decoration-2 underline-offset-8 focus-visible:ring-2 focus-visible:ring-black">
-                        {{ video.title }}
-                    </SiteLink>
-                </h2>
-                <p class="mt-5 max-w-xl text-base leading-8 text-black/80">
-                    {{ video.description }}
-                </p>
-                <SiteLink :to="video.path" class="motion-button group mt-7 inline-flex min-h-12 items-center gap-3 bg-black px-5 text-sm font-bold text-white outline-none transition-colors hover:bg-neutral-800 focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-primary">
-                    <IconPlayerPlayFilled aria-hidden="true" class="size-4" />
-                    观看完整节目 <IconArrowRight aria-hidden="true" class="size-4 transition-transform group-hover:translate-x-1" />
-                </SiteLink>
-            </div>
-            <aside class="flex flex-col justify-between gap-3 bg-black/[0.045] p-4 sm:gap-5 sm:p-10 lg:p-8">
+        <article
+            v-if="video"
+            class="grid gap-10 border-b border-default py-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-stretch lg:gap-0 lg:py-12"
+        >
+            <div class="flex min-w-0 flex-col justify-between lg:border-r lg:border-default lg:pr-12">
                 <div>
-                    <p class="text-sm text-black/70">
-                        项目实战系列
-                    </p>
-                    <h3 class="mt-2 text-lg leading-7 font-bold sm:mt-3 sm:text-xl sm:leading-8">
-                        {{ series.title }}
-                    </h3>
-                    <p class="mt-3 hidden text-sm leading-7 text-black/75 sm:block">
-                        {{ series.description }}
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] text-muted">
+                        <span class="bg-elevated px-2 py-0.5 font-mono font-semibold text-highlighted tabular-nums">
+                            第{{ episodeNumber }}期
+                        </span>
+                        <span>最新节目</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{{ video.category }}</span>
+                    </div>
+
+                    <h2 class="mt-5 max-w-2xl text-3xl leading-[1.18] font-bold tracking-tight text-highlighted sm:text-4xl lg:text-[2.85rem]">
+                        <SiteLink
+                            :to="video.path"
+                            class="outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                            {{ video.title }}
+                        </SiteLink>
+                    </h2>
+
+                    <p class="mt-5 max-w-xl text-base leading-8 text-muted sm:text-[17px]">
+                        {{ video.description }}
                     </p>
                 </div>
-                <SiteLink :to="series.path" class="inline-flex min-h-11 items-center gap-2 self-start text-sm font-bold outline-none hover:underline focus-visible:ring-2 focus-visible:ring-black">
-                    查看课程目录 <IconArrowRight aria-hidden="true" class="size-4" />
+
+                <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 pt-2">
+                    <SiteLink
+                        :to="video.path"
+                        class="motion-button group inline-flex min-h-12 items-center gap-2.5 bg-primary px-5 text-sm font-bold text-black outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    >
+                        <IconPlayerPlayFilled aria-hidden="true" class="size-4" />
+                        观看本期节目
+                        <IconArrowRight aria-hidden="true" class="size-4 transition-transform group-hover:translate-x-1" />
+                    </SiteLink>
+
+                    <div v-if="quickPlatforms.length" class="flex flex-wrap items-center gap-x-1">
+                        <SiteLink
+                            v-for="platform in quickPlatforms"
+                            :key="platform.key"
+                            :to="platform.href"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            :aria-label="`在 ${platform.name} 观看第${episodeNumber}期（新窗口打开）`"
+                            class="inline-flex min-h-11 items-center gap-1.5 px-3 text-sm text-muted outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                            <component :is="platform.icon" aria-hidden="true" class="size-4" />
+                            {{ platform.name }}
+                            <IconArrowUpRight aria-hidden="true" class="size-3.5 opacity-60" />
+                        </SiteLink>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="flex flex-col justify-between gap-6 bg-primary p-6 text-black sm:p-8 lg:ml-12">
+                <div>
+                    <div class="flex items-center justify-between gap-3 text-[13px] font-medium text-black/70">
+                        <span>专题实战系列</span>
+                        <span class="font-mono font-semibold text-black tabular-nums">{{ seriesTotal }} 集完结</span>
+                    </div>
+
+                    <h3 class="mt-3 text-xl leading-7 font-bold tracking-tight sm:text-2xl">
+                        {{ series.title }}
+                    </h3>
+
+                    <p class="mt-3 text-sm leading-7 text-black/80">
+                        {{ series.description }}
+                    </p>
+
+                    <ol class="mt-5 flex flex-wrap gap-1.5" aria-label="课程阶段">
+                        <li
+                            v-for="(phase, index) in series.phases"
+                            :key="phase.title"
+                            class="inline-flex items-center gap-1 bg-black/[0.07] px-2 py-1 text-xs font-medium text-black/85"
+                        >
+                            <span class="font-mono text-[11px] opacity-60 tabular-nums">0{{ index + 1 }}</span>
+                            {{ phase.title }}
+                        </li>
+                    </ol>
+                </div>
+
+                <SiteLink
+                    :to="series.path"
+                    class="group inline-flex min-h-11 items-center justify-between gap-3 border-t border-black/15 pt-4 text-sm font-bold text-black outline-none focus-visible:ring-2 focus-visible:ring-black"
+                >
+                    <span>按目录从前言开始学</span>
+                    <IconArrowRight aria-hidden="true" class="size-4 transition-transform group-hover:translate-x-1" />
                 </SiteLink>
             </aside>
         </article>
-        <p v-else class="text-base text-muted">
+
+        <p v-else class="py-10 text-base text-muted">
             节目正在整理中，先看看<SiteLink to="/news" class="underline underline-offset-4">
                 技术速报
             </SiteLink>。

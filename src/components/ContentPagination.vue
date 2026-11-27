@@ -5,7 +5,6 @@ import IconChevronsLeft from '~icons/tabler/chevrons-left'
 import IconChevronsRight from '~icons/tabler/chevrons-right'
 import IconDots from '~icons/tabler/dots'
 import SiteLink from '@/components/SiteLink.vue'
-import { buttonVariants } from '@/components/ui/button'
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationFirst, PaginationItem, PaginationLast, PaginationNext, PaginationPrevious } from '@/components/ui/pagination'
 import { resolveLink } from '@/navigation'
 
@@ -16,6 +15,8 @@ const props = defineProps<{
     basePath: string
     query?: Record<string, string>
 }>()
+
+const totalPages = computed(() => Math.ceil(props.total / props.pageSize))
 
 function pageLink(page: number) {
     const query: Record<string, string | number> = { ...props.query }
@@ -30,14 +31,14 @@ function pageLink(page: number) {
 </script>
 
 <template>
-    <div v-if="total > pageSize" class="flex flex-col items-center justify-between gap-4 border-b border-default py-5 sm:flex-row">
-        <div class="text-sm tabular-nums text-muted">
-            第 {{ page }} / {{ Math.ceil(total / pageSize) }} 页
+    <div v-if="total > pageSize" class="mt-8 flex flex-col items-center justify-between gap-4 border-t border-default pt-5 sm:flex-row">
+        <div class="font-mono text-[13px] tabular-nums text-muted">
+            第 {{ page }} / {{ totalPages }} 页
         </div>
 
         <Pagination class="mx-0 w-auto" :page="page" :total="total" :items-per-page="pageSize" :sibling-count="1" show-edges aria-label="内容分页">
             <PaginationContent v-slot="{ items }" class="flex flex-wrap items-center justify-center gap-1">
-                <PaginationFirst as-child size="icon" class="hidden size-11 px-0 sm:inline-flex sm:pr-0" aria-label="首页">
+                <PaginationFirst as-child class="hidden size-11 items-center justify-center text-muted outline-none transition-colors hover:bg-elevated/60 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-35 sm:inline-flex" aria-label="首页">
                     <component
                         :is="page === 1 ? 'button' : SiteLink"
                         preserve-scroll
@@ -48,13 +49,14 @@ function pageLink(page: number) {
                         <IconChevronsLeft aria-hidden="true" class="size-4" />
                     </component>
                 </PaginationFirst>
-                <PaginationPrevious as-child size="icon" class="size-11 px-0 sm:pr-0" aria-label="上一页">
+                <PaginationPrevious as-child class="inline-flex size-11 items-center justify-center text-muted outline-none transition-colors hover:bg-elevated/60 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-35" aria-label="上一页">
                     <component
                         :is="page === 1 ? 'button' : SiteLink"
                         preserve-scroll
                         :to="page === 1 ? undefined : pageLink(page - 1)"
                         :disabled="page === 1"
-                        :aria-disabled="page === 1 || undefined" rel="prev"
+                        :aria-disabled="page === 1 || undefined"
+                        rel="prev"
                     >
                         <IconChevronLeft aria-hidden="true" class="size-4" />
                     </component>
@@ -64,35 +66,37 @@ function pageLink(page: number) {
                         v-if="item.type === 'page'"
                         as-child
                         :value="item.value"
-                        :class="item.value === page ? `${buttonVariants({ variant: 'default', size: 'icon' })} size-11` : 'inline-flex size-11 items-center justify-center'"
+                        class="inline-flex size-11 items-center justify-center font-mono text-sm tabular-nums outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
+                        :class="item.value === page ? 'bg-primary font-bold text-black' : 'text-muted hover:bg-elevated/60 hover:text-highlighted'"
                         :aria-label="`第 ${item.value} 页`"
                     >
                         <SiteLink :to="pageLink(item.value)" preserve-scroll>
                             {{ item.value }}
                         </SiteLink>
                     </PaginationItem>
-                    <PaginationEllipsis v-else :index="index" class="hidden size-11 items-center justify-center sm:flex" aria-label="更多页码">
+                    <PaginationEllipsis v-else :index="index" class="hidden size-11 items-center justify-center text-muted sm:flex" aria-label="更多页码">
                         <IconDots aria-hidden="true" class="size-4" />
                     </PaginationEllipsis>
                 </template>
-                <PaginationNext as-child size="icon" class="size-11 px-0 sm:pr-0" aria-label="下一页">
+                <PaginationNext as-child class="inline-flex size-11 items-center justify-center text-muted outline-none transition-colors hover:bg-elevated/60 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-35" aria-label="下一页">
                     <component
-                        :is="page === Math.ceil(total / pageSize) ? 'button' : SiteLink"
+                        :is="page === totalPages ? 'button' : SiteLink"
                         preserve-scroll
-                        :to="page === Math.ceil(total / pageSize) ? undefined : pageLink(page + 1)"
-                        :disabled="page === Math.ceil(total / pageSize)"
-                        :aria-disabled="page === Math.ceil(total / pageSize) || undefined" rel="next"
+                        :to="page === totalPages ? undefined : pageLink(page + 1)"
+                        :disabled="page === totalPages"
+                        :aria-disabled="page === totalPages || undefined"
+                        rel="next"
                     >
                         <IconChevronRight aria-hidden="true" class="size-4" />
                     </component>
                 </PaginationNext>
-                <PaginationLast as-child size="icon" class="hidden size-11 px-0 sm:inline-flex sm:pr-0" aria-label="末页">
+                <PaginationLast as-child class="hidden size-11 items-center justify-center text-muted outline-none transition-colors hover:bg-elevated/60 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-35 sm:inline-flex" aria-label="末页">
                     <component
-                        :is="page === Math.ceil(total / pageSize) ? 'button' : SiteLink"
+                        :is="page === totalPages ? 'button' : SiteLink"
                         preserve-scroll
-                        :to="page === Math.ceil(total / pageSize) ? undefined : pageLink(Math.ceil(total / pageSize))"
-                        :disabled="page === Math.ceil(total / pageSize)"
-                        :aria-disabled="page === Math.ceil(total / pageSize) || undefined"
+                        :to="page === totalPages ? undefined : pageLink(totalPages)"
+                        :disabled="page === totalPages"
+                        :aria-disabled="page === totalPages || undefined"
                     >
                         <IconChevronsRight aria-hidden="true" class="size-4" />
                     </component>

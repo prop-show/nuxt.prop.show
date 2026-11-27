@@ -15,38 +15,37 @@ defineProps<Props>()
         <WorkHero />
 
         <section v-if="pending" aria-label="正在加载作品">
-            <div class="flex flex-col gap-2 py-2 sm:flex-row sm:items-start sm:gap-4">
-                <UiSkeleton class="my-3 h-5 w-7" />
-                <div class="flex flex-wrap gap-2">
-                    <UiSkeleton class="h-9 w-20" />
-                    <UiSkeleton class="h-9 w-28" />
-                    <UiSkeleton class="h-9 w-28" />
-                </div>
+            <div class="flex flex-wrap items-center gap-6 border-b border-default pb-2">
+                <UiSkeleton class="h-5 w-20" />
+                <UiSkeleton class="h-5 w-24" />
+                <UiSkeleton class="h-5 w-28" />
             </div>
 
             <div class="mt-10 mb-8 md:mt-16 md:mb-10">
                 <div class="mb-6">
                     <UiSkeleton class="h-4 w-24" />
                 </div>
-                <div class="border-y border-default">
-                    <div v-for="index in 3" :key="index" class="grid gap-5 border-b border-default py-7 last:border-b-0 lg:grid-cols-[minmax(0,1fr)_auto_1.25rem] lg:items-center">
+                <div class="grid gap-5 md:grid-cols-2">
+                    <div v-for="index in 4" :key="index" class="flex flex-col justify-between bg-elevated/55 p-6 sm:p-7">
                         <div class="min-w-0">
-                            <UiSkeleton class="h-6 w-16" />
-                            <UiSkeleton class="mt-2 h-[31px] w-3/5" />
-                            <div class="mt-2 space-y-2 py-1.5">
-                                <UiSkeleton class="h-5 w-full" />
-                                <UiSkeleton class="h-5 w-4/5" />
+                            <UiSkeleton class="h-4 w-16" />
+                            <UiSkeleton class="mt-2 h-7 w-3/5" />
+                            <div class="mt-3 space-y-2">
+                                <UiSkeleton class="h-4 w-full" />
+                                <UiSkeleton class="h-4 w-4/5" />
                             </div>
-                            <UiSkeleton class="mt-3 h-6 w-40" />
+                            <UiSkeleton class="mt-4 h-6 w-36" />
                         </div>
-                        <div class="flex items-center gap-3">
-                            <UiSkeleton class="size-10 shrink-0" />
-                            <div>
-                                <UiSkeleton class="h-5 w-24" />
-                                <UiSkeleton class="mt-0.5 h-6 w-28" />
+                        <div class="mt-6 flex items-center justify-between border-t border-default pt-4">
+                            <div class="flex items-center gap-3">
+                                <UiSkeleton class="size-10 shrink-0" />
+                                <div class="space-y-1.5">
+                                    <UiSkeleton class="h-4 w-20" />
+                                    <UiSkeleton class="h-3.5 w-28" />
+                                </div>
                             </div>
+                            <UiSkeleton class="size-5" />
                         </div>
-                        <UiSkeleton class="hidden size-5 lg:block" />
                     </div>
                 </div>
             </div>
@@ -78,6 +77,7 @@ defineProps<Props>()
         <template v-else>
             <WorkArchiveFilters
                 :creators="archive.creators"
+                :works="archive.works"
                 :active-author="activeAuthor"
                 :result-count="filteredWorks.length"
             />

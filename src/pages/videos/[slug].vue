@@ -8,6 +8,7 @@ import IconVideoOff from '~icons/tabler/video-off'
 import VideoPlatformButtons from '@/pages/videos/_components/PlatformButtons.vue'
 
 import { useArchiveBack } from '@/utils/archive-back'
+import { contentDate, contentDateText } from '@/utils/content-date'
 import { videoNumberLabel } from '@/utils/video'
 
 defineProps<Props>()
@@ -18,8 +19,8 @@ const backTo = useArchiveBack('/videos')
 <template>
     <main class="mx-auto max-w-3xl">
         <div class="my-8 md:my-12">
-            <SiteLink :to="backTo" class="group -my-2 inline-flex items-center gap-2 py-2 text-sm font-medium tracking-[0.16em] text-muted transition-colors hover:text-highlighted">
-                <IconArrowLeft class="size-4 transition-transform group-hover:-translate-x-1" />
+            <SiteLink :to="backTo" class="group -my-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring">
+                <IconArrowLeft aria-hidden="true" class="size-4 transition-transform group-hover:-translate-x-1" />
                 返回视频
             </SiteLink>
         </div>
@@ -35,13 +36,13 @@ const backTo = useArchiveBack('/videos')
                 <UiSkeleton class="h-6 w-full" />
                 <UiSkeleton class="h-6 w-3/4" />
             </div>
-            <div class="mt-6 space-y-4 bg-elevated/60 p-5 sm:p-6">
+            <div class="mt-6 space-y-4 bg-elevated/55 p-6 sm:p-7">
                 <UiSkeleton class="h-7 w-24" />
-                <div class="grid gap-3 sm:grid-cols-2">
-                    <UiSkeleton class="h-12 w-full" />
-                    <UiSkeleton class="h-12 w-full" />
+                <div class="flex flex-wrap gap-3">
+                    <UiSkeleton class="h-12 w-full sm:w-44" />
+                    <UiSkeleton class="h-12 w-full sm:w-44" />
                 </div>
-                <UiSkeleton class="h-9 w-28" />
+                <UiSkeleton class="h-12 w-full sm:w-40" />
             </div>
             <div class="mt-6 flex gap-2">
                 <UiSkeleton class="h-6 w-16" />
@@ -61,18 +62,25 @@ const backTo = useArchiveBack('/videos')
                     {{ video.title }}
                 </h1>
 
-                <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-muted">
-                    <span>{{ videoNumberLabel(video) }}</span>
-                    <time v-if="video.date" :datetime="video.date">{{ video.date.slice(0, 10) }}</time>
+                <div class="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-[13px] text-muted">
+                    <span class="bg-elevated px-2 py-0.5 font-mono font-semibold text-highlighted tabular-nums">{{ videoNumberLabel(video) }}</span>
+                    <template v-if="video.date">
+                        <span aria-hidden="true">·</span>
+                        <time :datetime="contentDate(video.date)?.toISOString()" class="font-mono tabular-nums">{{ contentDateText(video.date) }}</time>
+                    </template>
+                    <span aria-hidden="true">·</span>
                     <span>{{ video.category }}</span>
-                    <span v-if="video.series">{{ video.series }}</span>
+                    <template v-if="video.series">
+                        <span aria-hidden="true">·</span>
+                        <span>{{ video.series }}</span>
+                    </template>
                 </div>
 
                 <p v-if="video.description" class="mt-5 text-base leading-8 text-muted">
                     {{ video.description }}
                 </p>
 
-                <section v-if="Object.values(video.platforms || {}).some(Boolean) || video.repository" class="mt-6 space-y-4 bg-elevated/60 p-5 sm:p-6">
+                <section v-if="Object.values(video.platforms || {}).some(Boolean) || video.repository" class="mt-6 space-y-4 bg-elevated/55 p-6 sm:p-7">
                     <template v-if="Object.values(video.platforms || {}).some(Boolean)">
                         <h2 class="text-lg leading-[1.4] font-bold lg:text-xl">
                             观看完整视频
@@ -100,13 +108,16 @@ const backTo = useArchiveBack('/videos')
                 <SiteLink
                     v-if="isYisiSeries"
                     to="/series/yisi"
-                    class="group flex items-center justify-between border border-default bg-default/55 p-5 font-bold outline-none transition-colors hover:border-primary focus-visible:ring-2 focus-visible:ring-ring"
+                    class="studio-card group flex items-center justify-between bg-elevated/55 p-5 font-bold outline-none hover:bg-elevated focus-visible:ring-2 focus-visible:ring-ring sm:p-6"
                 >
                     <span>
-                        <span class="block text-sm text-muted">系列学习</span>
-                        <span class="mt-1 block">查看「{{ video.series }}」课程目录</span>
+                        <span class="flex items-center gap-2 text-[13px] font-medium text-muted">
+                            <span class="inline-block size-2 bg-primary ring-1 ring-black/15 dark:ring-0" aria-hidden="true" />
+                            专题实战系列
+                        </span>
+                        <span class="mt-1.5 block text-highlighted transition-colors group-hover:text-primary">查看「{{ video.series }}」完整课程目录</span>
                     </span>
-                    <IconRoute class="size-5 text-muted transition-transform group-hover:translate-x-1" />
+                    <IconRoute aria-hidden="true" class="size-5 shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary" />
                 </SiteLink>
 
                 <article class="min-w-0 border-t border-default pt-7">
@@ -117,22 +128,22 @@ const backTo = useArchiveBack('/videos')
                 </article>
             </section>
 
-            <nav class="mb-20 grid border-y border-default" :class="previousVideo && nextVideo ? 'md:grid-cols-2' : ''">
+            <nav aria-label="相邻节目" class="mb-20 grid border-y border-default" :class="previousVideo && nextVideo ? 'md:grid-cols-2' : ''">
                 <SiteLink
                     v-if="previousVideo"
                     :to="previousVideo.path"
-                    class="group flex min-h-32 flex-col justify-between border-b border-default p-5 transition-colors hover:bg-elevated/55"
-                    :class="nextVideo ? 'md:border-r md:border-b-0' : ''"
+                    class="content-link group flex min-h-32 flex-col justify-between p-5 outline-none transition-colors hover:bg-elevated/55 focus-visible:bg-elevated/55 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                    :class="nextVideo ? 'border-b border-default md:border-r md:border-b-0' : ''"
                 >
                     <div class="flex items-center gap-2 text-sm text-muted">
-                        <IconArrowLeft class="size-4 transition-transform group-hover:-translate-x-1" />
+                        <IconArrowLeft aria-hidden="true" class="size-4 transition-transform group-hover:-translate-x-1" />
                         上一期
                     </div>
                     <div>
-                        <div class="text-sm font-medium text-primary">
+                        <div class="font-mono text-sm font-medium tabular-nums text-primary">
                             {{ videoNumberLabel(previousVideo) }}
                         </div>
-                        <div class="mt-1 line-clamp-2 font-bold">
+                        <div class="mt-1 line-clamp-2 font-bold text-highlighted">
                             {{ previousVideo.title }}
                         </div>
                     </div>
@@ -141,18 +152,18 @@ const backTo = useArchiveBack('/videos')
                 <SiteLink
                     v-if="nextVideo"
                     :to="nextVideo.path"
-                    class="group flex min-h-32 flex-col items-end justify-between p-5 text-right transition-colors hover:bg-elevated/55"
+                    class="content-link group flex min-h-32 flex-col items-end justify-between p-5 text-right outline-none transition-colors hover:bg-elevated/55 focus-visible:bg-elevated/55 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                     :class="previousVideo ? 'md:col-start-2' : ''"
                 >
                     <div class="flex items-center gap-2 text-sm text-muted">
                         下一期
-                        <IconArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
+                        <IconArrowRight aria-hidden="true" class="size-4 transition-transform group-hover:translate-x-1" />
                     </div>
                     <div>
-                        <div class="text-sm font-medium text-primary">
+                        <div class="font-mono text-sm font-medium tabular-nums text-primary">
                             {{ videoNumberLabel(nextVideo) }}
                         </div>
-                        <div class="mt-1 line-clamp-2 font-bold">
+                        <div class="mt-1 line-clamp-2 font-bold text-highlighted">
                             {{ nextVideo.title }}
                         </div>
                     </div>

@@ -14,7 +14,7 @@ const backTo = useArchiveBack('/news')
 <template>
     <main class="mx-auto max-w-3xl">
         <div class="my-8 md:my-12">
-            <SiteLink :to="backTo" class="group -my-2 inline-flex items-center gap-2 py-2 text-sm font-medium tracking-[0.16em] text-muted transition-colors hover:text-highlighted">
+            <SiteLink :to="backTo" class="group -my-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring">
                 <IconArrowLeft aria-hidden="true" class="size-4 transition-transform group-hover:-translate-x-1" />
                 返回速报
             </SiteLink>
@@ -26,7 +26,7 @@ const backTo = useArchiveBack('/news')
                 <UiSkeleton class="h-4 w-36" />
                 <UiSkeleton class="h-4 w-24" />
             </div>
-            <div class="mt-8 space-y-4">
+            <div class="mt-8 space-y-4 border-t border-default pt-8">
                 <UiSkeleton class="h-5 w-full" />
                 <UiSkeleton class="h-5 w-full" />
                 <UiSkeleton class="h-5 w-5/6" />
@@ -41,25 +41,36 @@ const backTo = useArchiveBack('/news')
                     {{ letter.title }}
                 </h1>
 
-                <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-muted">
-                    <time :datetime="letter.date">{{ publishedAt.date }} {{ publishedAt.time }}</time>
-                    <span v-if="letter.kind">{{ letter.kind }}</span>
-                    <SiteLink
-                        v-if="letter.source"
-                        :to="letter.source"
-                        class="inline-flex items-center gap-1 underline decoration-default underline-offset-4 outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
+                <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-muted">
+                    <span
+                        v-if="letter.kind"
+                        class="inline-flex items-center bg-primary px-2 py-0.5 text-xs font-bold text-black"
                     >
-                        来源
-                        <IconExternalLink aria-hidden="true" class="size-3.5" />
-                    </SiteLink>
+                        {{ letter.kind }}
+                    </span>
+                    <time :datetime="letter.date" class="font-mono tabular-nums">{{ publishedAt.date }} {{ publishedAt.time }}</time>
+                    <template v-if="letter.source">
+                        <span aria-hidden="true">·</span>
+                        <SiteLink
+                            :to="letter.source"
+                            class="inline-flex items-center gap-1 underline decoration-default underline-offset-4 outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                            原始来源
+                            <IconExternalLink aria-hidden="true" class="size-3.5" />
+                        </SiteLink>
+                    </template>
                 </div>
             </header>
 
-            <article class="my-8 min-w-0">
+            <article class="my-8 min-w-0 border-t border-default pt-8">
                 <Content :value="letter" />
             </article>
 
-            <footer class="mb-20 flex justify-end border-y border-default py-5">
+            <footer class="mb-12 flex flex-wrap items-center justify-between gap-4 border-t border-default pt-6">
+                <SiteLink :to="backTo" class="group inline-flex min-h-11 items-center gap-2 text-sm text-muted outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring">
+                    <IconArrowLeft aria-hidden="true" class="size-4 transition-transform group-hover:-translate-x-1" />
+                    返回速报列表
+                </SiteLink>
                 <UiButton to="/news" variant="outline">
                     全部速报
                     <IconArrowRight aria-hidden="true" />

@@ -71,19 +71,19 @@ function isActive(to?: string) {
                     </UiSheetTrigger>
 
                     <UiSheetContent side="top">
-                        <UiSheetHeader>
+                        <UiSheetHeader class="mx-auto w-full max-w-6xl border-b border-default px-4 py-4 pr-16 sm:px-6 lg:px-8">
                             <UiSheetTitle>站点导航</UiSheetTitle>
                             <UiSheetDescription>首页、视频、速报、作品与关于我们</UiSheetDescription>
                         </UiSheetHeader>
 
-                        <div class="mx-auto w-full max-w-6xl px-4 pb-5 sm:px-6 lg:px-8">
-                            <nav class="flex flex-col gap-1" aria-label="移动端导航">
+                        <div class="mx-auto w-full max-w-6xl px-4 py-3 sm:px-6 lg:px-8">
+                            <nav class="flex flex-col divide-y divide-default" aria-label="移动端导航">
                                 <SiteLink
                                     v-for="link in navigationLinks"
                                     :key="link.label"
                                     :to="link.to"
                                     :aria-current="isActive(link.to) ? 'page' : undefined"
-                                    class="flex min-h-12 items-center px-3 text-base outline-none transition-colors hover:bg-elevated/55 focus-visible:ring-2 focus-visible:ring-ring"
+                                    class="flex min-h-12 items-center text-base outline-none transition-colors hover:bg-elevated/55 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                                     :class="isActive(link.to) ? 'font-bold text-highlighted underline decoration-primary decoration-2 underline-offset-8' : 'text-highlighted'"
                                     @click="mobileMenuOpen = false"
                                 >

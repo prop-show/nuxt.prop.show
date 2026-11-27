@@ -27,8 +27,13 @@ const error = shallowRef<Error | null>(null)
             <UiSkeleton class="h-8 w-64 lg:h-10" />
         </div>
         <div class="grid gap-5 md:grid-cols-2">
-            <div v-for="index in 2" :key="index" class="flex items-start gap-4 pt-6">
-                <UiSkeleton :class="variant === 'directory' ? 'size-18' : 'size-14'" />
+            <div
+                v-for="index in 2"
+                :key="index"
+                class="flex items-start gap-4"
+                :class="variant === 'directory' ? 'bg-elevated/55 p-6 sm:p-7' : 'border-t border-default pt-6'"
+            >
+                <UiSkeleton class="shrink-0 rounded-sm" :class="variant === 'directory' ? 'size-18' : 'size-14'" />
                 <div class="min-w-0 flex-1 space-y-3">
                     <UiSkeleton class="h-7 w-32" />
                     <UiSkeleton class="h-4 w-40 max-w-full" />
@@ -77,15 +82,16 @@ const error = shallowRef<Error | null>(null)
             </div>
         </SectionHeading>
 
-        <div class="grid gap-x-12 gap-y-6 md:grid-cols-2">
+        <div class="grid gap-5 md:grid-cols-2" :class="variant === 'directory' ? '' : 'gap-x-12 gap-y-6'">
             <article
                 v-for="creator in creators"
                 :key="creator.stem"
-                class="flex min-w-0 items-start gap-4 pt-6"
+                class="flex min-w-0 items-start gap-4"
+                :class="variant === 'directory' ? 'bg-elevated/55 p-6 sm:p-7' : 'border-t border-default pt-6'"
             >
                 <CreatorAvatar :creator="creator" size="lg" class="shrink-0" :style="{ width: variant === 'directory' ? '72px' : '56px', height: variant === 'directory' ? '72px' : '56px' }" />
                 <div class="min-w-0 flex-1">
-                    <h3 class="text-xl leading-7 font-bold wrap-anywhere">
+                    <h3 class="text-xl leading-7 font-bold text-highlighted wrap-anywhere">
                         {{ creator.name }}
                     </h3>
                     <p v-if="variant === 'directory'" class="mt-2 text-sm leading-6 text-muted">
@@ -95,9 +101,9 @@ const error = shallowRef<Error | null>(null)
                         <SiteLink
                             :to="{ path: '/works', query: { author: creator.slug } }"
                             :aria-label="`查看 ${creator.name} 的作品`"
-                            class="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
+                            class="group inline-flex min-h-11 items-center gap-1.5 text-sm font-medium outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
                         >
-                            查看作品 <IconArrowRight aria-hidden="true" class="size-4" />
+                            查看作品 <IconArrowRight aria-hidden="true" class="size-4 transition-transform group-hover:translate-x-1" />
                         </SiteLink>
                         <SiteLink
                             :to="creator.href"

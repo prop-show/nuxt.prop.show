@@ -62,37 +62,32 @@ Use actual source when implementation and this reference diverge. Record intenti
 
 ### Homepage: introduce through actual content
 
-- A concise statement identifies the publication. A real selected/latest program leads with title, description and viewing action.
-- Optional series entry explains a real learning path. No giant logo-only panel or statistics dashboard required.
-- Recent videos/news are compact, equally readable lists with dates/episode metadata and routes to full archives.
-- Creators and work provide proof. Remove duplicate promotional sections and technology-logo walls unless they serve navigation.
+- A compact one-line masthead introduces the publication with real collection counts. Below it, an asymmetric magazine cover spread pairs the latest episode (with direct platform links) on the left with the Signal Yellow flagship series card (showing its numbered curriculum phases) on the right.
+- Break monotony across mediums: an open 3-column hairline-divided episode spread (`最近节目`), an asymmetric left-rail + dispatch list (`前端速报` with yellow `周报` badge), and a 3-column soft-tinted works shelf (`工作室作品`) closed by a compact colophon-style hosts bar (`出品与维护`).
 
 ### Archive: browse and choose
 
-- Plain title and short explanation; no mandatory hero panel.
-- Quiet filters with a clear selected state. Categories stay available; a long tag list may use native details/summary with the current selection visible.
-- Item title dominates; metadata and summary help selection. Show only available platforms.
-- Real episode numbers stay secondary. Global and series numbering must be unambiguous.
-- All three archives share one structure: page title and filters as one group, a quiet `共 N 期/条/件` count caption instead of a second heading, rows that align with it, and one pagination band closed by a single rule. Do not repeat the page title in a section heading.
-- Filter controls always show a border when unselected; the selected one is brand fill with dark text. A result count appears only while a filter is active.
-- Pagination updates the URL, retains filters, and works with reload/back/forward. Page numbers stay visible at small widths; only the first/last-edge controls drop.
+- Split magazine header (title left, concise description right, bottom hairline rule).
+- Editorial tab rail (`border-b border-default`) for primary category/author filters with real tabular counts and a flush `3px` Signal Yellow bottom indicator on the active tab; no heavy boxed filter buttons.
+- On `/videos`, tags live in a soft-tinted collapsible tray (`bg-elevated/55`) toggled from the right side of the same rail, using borderless paper chips with solid Signal Yellow active chips and quick `×` clear.
+- Each medium keeps its distinct scan pattern: `/videos` uses a left-rail light monospace episode number (`27 / 期`), `/news` uses a left monospace date column + yellow `周报` badge + arrow, and `/works` uses a 2-column soft-tinted studio card grid (`bg-elevated/55`).
+- Pagination sits below a single top hairline rule (`border-t border-default`), updates the URL, retains filters, and highlights the active page in solid Signal Yellow with monospace tabular numerals.
 
 ### Details: read or watch
 
-- Return link, natural title, useful metadata, then content or viewing/source actions.
-- No oversized number/type panel, archive status sidebar or duplicate article label.
-- Watch and repository actions stay close to the title. Sources stay near news date metadata.
-- Avoid repeating the same introduction in header and body. Keep previous/next and course navigation where useful, in one full-width column when only one side exists.
-- Skeleton geometry follows the implemented title, actions and body layout.
-- Tags render through `TagList` everywhere, so a tag looks the same in a work row and on a video detail.
+- Return link (normal tracking, 44px hit area, visible focus ring), natural title, pill-free or subtle elevated metadata badge, then content or viewing/source actions separated from prose by a crisp `1px` hairline.
+- No oversized number/type panel, archive status sidebar, boilerplate filler sentences or duplicate article label.
+- Watch and repository actions stay close to the title. News details surface the yellow `周报` badge alongside date and source.
+- Bottom navigation uses balanced left/right actions (prev/next cards on videos; return + all-items links on news and works) without double hairlines above the global footer.
+- Skeleton geometry across `HomePageSkeleton`, `ArchivePageSkeleton`, `DetailPageSkeleton`, `StaticPageSkeleton`, and page-level `pending` states matches the exact implemented layout.
+- Tags render through `TagList` everywhere, so a tag looks the same in a work card and on a video detail.
 - Video cards accept an optional `cover` image (`cover:` in the frontmatter, file under `public/`). Without one, no thumbnail space is reserved. Never substitute invented art.
 
-### About and works: show people and evidence
+### About, series, and works: show people and evidence
 
-- About leads with a concise introduction and creators, followed by actual output, principles and future plans.
-- Real portraits stay in color. Avoid decorative contributor numbering.
-- Use real product screenshots when available and informative; never substitute invented UI or unrelated stock photos.
-- Works explain purpose, useful features and destinations. A text-only entry is valid without imagery.
+- `/series/yisi` opens with an asymmetric cover spread pairing the start-learning CTA with an interactive 5-phase `课程路线图`, followed by numbered phase strips and compact horizontal ledger rows.
+- `/about` uses soft-tinted studio creator cards, an open 3-column numbered channel spread, and an asymmetric left-rail `制作原则` section.
+- Real portraits stay in color. Use real product screenshots when available and informative; never substitute invented UI or unrelated stock photos.
 
 ## Flexible visual decisions
 

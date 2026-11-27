@@ -18,7 +18,7 @@ const backTo = useArchiveBack('/works')
 <template>
     <main class="mx-auto max-w-3xl">
         <div class="my-8 md:my-12">
-            <SiteLink :to="backTo" class="group -my-2 inline-flex items-center gap-2 py-2 text-sm font-medium tracking-[0.16em] text-muted transition-colors hover:text-highlighted">
+            <SiteLink :to="backTo" class="group -my-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring">
                 <IconArrowLeft aria-hidden="true" class="size-4 transition-transform group-hover:-translate-x-1" />
                 返回作品
             </SiteLink>
@@ -29,20 +29,22 @@ const backTo = useArchiveBack('/works')
             <UiSkeleton class="h-4 w-24" />
             <UiSkeleton class="h-6 w-full" />
             <UiSkeleton class="h-6 w-2/3" />
-            <div class="space-y-3 bg-elevated/60 p-5 sm:p-6">
-                <UiSkeleton class="h-6 w-48" />
-                <UiSkeleton class="h-5 w-full" />
+            <div class="flex flex-col gap-4 bg-elevated/55 p-6 sm:flex-row sm:items-center sm:justify-between">
+                <UiSkeleton class="h-6 w-32" />
                 <div class="flex flex-wrap gap-3">
-                    <UiSkeleton class="h-12 w-full sm:w-36" />
-                    <UiSkeleton class="h-12 w-full sm:w-36" />
+                    <UiSkeleton class="h-11 w-full sm:w-36" />
+                    <UiSkeleton class="h-11 w-full sm:w-36" />
                 </div>
             </div>
             <div class="flex items-center gap-3">
-                <UiSkeleton class="size-12 shrink-0" />
-                <UiSkeleton class="h-5 w-32" />
+                <UiSkeleton class="size-12 shrink-0 rounded-sm" />
+                <div class="space-y-2">
+                    <UiSkeleton class="h-4 w-24" />
+                    <UiSkeleton class="h-3.5 w-32" />
+                </div>
             </div>
             <UiSkeleton class="h-6 w-40" />
-            <div class="space-y-4 pt-5">
+            <div class="space-y-4 border-t border-default pt-8">
                 <UiSkeleton class="h-5 w-full" />
                 <UiSkeleton class="h-5 w-full" />
                 <UiSkeleton class="h-5 w-5/6" />
@@ -65,28 +67,25 @@ const backTo = useArchiveBack('/works')
                 <h1 class="text-[1.75rem] leading-[1.3] font-bold tracking-[-0.02em] sm:text-[2rem] lg:text-[2.5rem]">
                     {{ work.title }}
                 </h1>
-                <p class="mt-4 text-sm font-medium text-muted">
-                    {{ work.type }}
-                </p>
+                <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-muted">
+                    <span class="bg-elevated px-2 py-0.5 font-medium text-highlighted">{{ work.type }}</span>
+                </div>
                 <p v-if="work.description" class="mt-5 text-base leading-8 text-muted">
                     {{ work.description }}
                 </p>
 
-                <div v-if="work.website || work.repository" class="mt-6 bg-elevated/60 p-5 sm:p-6">
-                    <h2 class="text-lg font-bold">
-                        {{ work.website && work.repository ? '体验作品与查看源码' : work.website ? '体验作品' : '查看项目源码' }}
+                <div v-if="work.website || work.repository" class="mt-6 flex flex-col gap-4 bg-elevated/55 p-6 sm:flex-row sm:items-center sm:justify-between">
+                    <h2 class="text-base font-bold text-highlighted">
+                        {{ work.website && work.repository ? '在线体验与源码' : work.website ? '在线体验' : '项目源码' }}
                     </h2>
-                    <p class="mt-2 text-sm leading-6 text-muted">
-                        {{ work.website && work.repository ? '前往作品站点或代码仓库，了解实际功能与实现。' : work.website ? '前往作品站点，体验实际功能。' : '前往代码仓库，查看源码与使用说明。' }}下方为作品介绍。
-                    </p>
-                    <div class="mt-4 flex flex-wrap gap-3">
+                    <div class="flex flex-wrap gap-3">
                         <UiButton
                             v-if="work.website"
                             :to="work.website"
                             target="_blank"
                             rel="noopener noreferrer"
                             size="lg"
-                            class="min-h-12 w-full sm:w-auto"
+                            class="min-h-11 w-full sm:w-auto"
                         >
                             <IconExternalLink aria-hidden="true" />
                             打开作品网站
@@ -97,7 +96,7 @@ const backTo = useArchiveBack('/works')
                             target="_blank"
                             rel="noopener noreferrer"
                             size="lg"
-                            class="min-h-12 w-full sm:w-auto"
+                            class="min-h-11 w-full sm:w-auto"
                             :variant="work.website ? 'outline' : 'default'"
                         >
                             <IconBrandGithub aria-hidden="true" />
@@ -133,11 +132,15 @@ const backTo = useArchiveBack('/works')
                 <TagList v-if="work.tags?.length" :tags="work.tags" size="md" class="mt-6" />
             </header>
 
-            <article class="my-10 min-w-0 wrap-anywhere [&_pre]:max-w-full [&_pre]:overflow-x-auto">
+            <article class="my-10 min-w-0 border-t border-default pt-8 wrap-anywhere [&_pre]:max-w-full [&_pre]:overflow-x-auto">
                 <Content :value="work" />
             </article>
 
-            <footer class="mb-20 flex justify-end border-y border-default py-5">
+            <footer class="mb-12 flex flex-wrap items-center justify-between gap-4 border-t border-default pt-6">
+                <SiteLink :to="backTo" class="group inline-flex min-h-11 items-center gap-2 text-sm text-muted outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring">
+                    <IconArrowLeft aria-hidden="true" class="size-4 transition-transform group-hover:-translate-x-1" />
+                    返回作品列表
+                </SiteLink>
                 <UiButton to="/works" variant="outline">
                     全部作品
                     <IconArrowRight aria-hidden="true" />

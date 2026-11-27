@@ -13,16 +13,22 @@ defineProps<Props>()
         <SeriesYisiHero :count="seriesVideos.length" />
 
         <section v-if="pending" id="curriculum" class="mt-10 mb-8 md:mt-16 md:mb-10">
-            <div class="mb-8 border-b border-default pb-5">
-                <UiSkeleton class="h-8 w-64 lg:h-10" />
+            <div class="mb-6 flex items-end justify-between gap-3">
+                <UiSkeleton class="h-8 w-44 lg:h-9" />
+                <UiSkeleton class="h-5 w-24" />
             </div>
-            <div>
-                <div v-for="index in 5" :key="index" class="space-y-3 border-b border-default px-1 py-7 sm:px-5">
-                    <UiSkeleton class="h-8 w-3/5" />
-                    <UiSkeleton class="h-4 w-40" />
-                    <UiSkeleton class="h-5 w-full" />
-                    <UiSkeleton class="h-5 w-4/5" />
-                    <UiSkeleton class="h-4 w-32" />
+            <div class="border-y border-default">
+                <div class="flex items-center justify-between border-b border-default bg-elevated/45 py-2.5">
+                    <UiSkeleton class="h-4 w-20" />
+                    <UiSkeleton class="h-4 w-10" />
+                </div>
+                <div v-for="index in 5" :key="index" class="grid gap-y-2 border-b border-default py-4 last:border-b-0 md:grid-cols-[4.5rem_minmax(0,1fr)_auto] md:items-center md:gap-x-6">
+                    <UiSkeleton class="h-4 w-12" />
+                    <UiSkeleton class="h-6 w-3/5" />
+                    <div class="flex gap-4">
+                        <UiSkeleton class="h-4 w-16" />
+                        <UiSkeleton class="h-4 w-16" />
+                    </div>
                 </div>
             </div>
         </section>
@@ -47,6 +53,7 @@ defineProps<Props>()
             numbering="series"
             index
             :phases="seriesConfig.yisi.phases"
+            :show-phase-nav="false"
         />
     </main>
 </template>

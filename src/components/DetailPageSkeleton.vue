@@ -44,17 +44,13 @@ const news = computed(() => path.startsWith('/news/'))
                     </div>
                 </div>
 
-                <section class="mt-6 bg-elevated/60 p-5 sm:p-6" :class="video ? 'space-y-4' : ''">
-                    <div class="flex items-center" :class="video ? 'h-[1.575rem] lg:h-7' : 'h-7'">
-                        <UiSkeleton class="h-[1.125rem]" :class="video ? 'w-28 lg:h-5' : 'w-44'" />
+                <section class="mt-6 bg-elevated/55 p-6" :class="video ? 'space-y-4 sm:p-7' : 'flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'">
+                    <div class="flex items-center" :class="video ? 'h-[1.575rem] lg:h-7' : 'h-6'">
+                        <UiSkeleton class="h-[1.125rem]" :class="video ? 'w-28 lg:h-5' : 'w-32'" />
                     </div>
-                    <div v-if="!video" class="mt-2 flex min-h-12 flex-col justify-center gap-2 sm:min-h-6">
-                        <UiSkeleton class="h-3.5 w-full max-w-96" />
-                        <UiSkeleton class="h-3.5 w-2/3 sm:hidden" />
-                    </div>
-                    <div class="flex flex-wrap gap-3" :class="video ? '' : 'mt-4'">
-                        <UiSkeleton class="h-12 w-full sm:w-48" />
-                        <UiSkeleton class="h-12 w-full sm:w-40" />
+                    <div class="flex flex-wrap gap-3">
+                        <UiSkeleton class="w-full sm:w-44" :class="video ? 'h-12' : 'h-11'" />
+                        <UiSkeleton class="w-full sm:w-36" :class="video ? 'h-12' : 'h-11'" />
                     </div>
                 </section>
 
@@ -81,7 +77,7 @@ const news = computed(() => path.startsWith('/news/'))
         </header>
 
         <article class="min-w-0" :class="news ? 'my-8' : 'my-10'">
-            <div :class="video ? 'border-t border-default pt-7' : ''">
+            <div class="border-t border-default" :class="video ? 'pt-7' : 'pt-8'">
                 <div v-if="video" class="mb-6 flex h-[1.575rem] items-center lg:h-7">
                     <UiSkeleton class="h-[1.125rem] w-20 lg:h-5" />
                 </div>
