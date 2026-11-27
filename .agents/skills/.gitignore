@@ -1,1 +1,4 @@
-pnpm-*
+# pnpm
+/migrate-vite-cloudflare-to-void
+/void
+# pnpm end
