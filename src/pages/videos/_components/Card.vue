@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { Video } from '@/content'
+import IconCheck from '~icons/tabler/check'
 import { siteConfig } from '@/site-config'
 
 import { videoEpisode } from '@/utils/video'
@@ -9,9 +10,12 @@ const props = withDefaults(defineProps<{
     numbering?: 'global' | 'series'
     /** 系列索引是目录，不是推荐位：不重复每行相同的摘要与分类。 */
     index?: boolean
+    /** 本地访问记录标记，仅用于系列目录回访。 */
+    visited?: boolean
 }>(), {
     numbering: 'global',
     index: false,
+    visited: false,
 })
 
 const displayEpisode = computed(() => props.numbering === 'series'
@@ -44,8 +48,9 @@ const availablePlatforms = computed(() => siteConfig.platforms.filter(platform =
         :to="video.path"
         class="content-link group grid gap-y-2 border-b border-default py-4 outline-none transition-colors last:border-b-0 hover:bg-elevated/55 focus-visible:bg-elevated/55 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring md:grid-cols-[4.5rem_minmax(0,1fr)_auto] md:items-center md:gap-x-6"
     >
-        <span class="font-mono text-[13px] leading-6 text-muted tabular-nums">
-            {{ numbering === 'series' ? 'EP.' : '第' }}{{ String(displayEpisode).padStart(2, '0') }}{{ numbering === 'global' ? '期' : '' }}
+        <span class="inline-flex items-center gap-1.5 font-mono text-[13px] leading-6 text-muted tabular-nums">
+            <span>{{ numbering === 'series' ? 'EP.' : '第' }}{{ String(displayEpisode).padStart(2, '0') }}{{ numbering === 'global' ? '期' : '' }}</span>
+            <IconCheck v-if="visited" aria-label="已看" title="已看过这一集" class="size-3.5 shrink-0 text-primary" />
         </span>
         <h3 class="min-w-0 text-lg leading-[1.4] font-bold text-highlighted transition-colors group-hover:text-primary sm:text-xl">
             {{ video.title }}

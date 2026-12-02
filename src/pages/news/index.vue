@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Props } from '@/pages/news/index.server'
 import IconHourglassEmpty from '~icons/tabler/hourglass-empty'
+import NewsArchiveFilters from '@/pages/news/_components/ArchiveFilters.vue'
 import NewsHero from '@/pages/news/_components/Hero.vue'
 import NewsLine from '@/pages/news/_components/Line.vue'
 
@@ -10,6 +11,15 @@ defineProps<Props>()
 <template>
     <main>
         <NewsHero />
+
+        <NewsArchiveFilters
+            v-if="!pending"
+            :total-all="totalAll"
+            :weekly-count="weeklyCount"
+            :dispatch-count="dispatchCount"
+            :active-kind="activeKind"
+            :result-count="newsPage.total"
+        />
 
         <section v-if="pending" class="mt-8 mb-8 md:mt-10 md:mb-10" aria-label="正在加载速报">
             <div class="mb-6">
@@ -36,9 +46,14 @@ defineProps<Props>()
                 <UiEmptyMedia variant="icon">
                     <IconHourglassEmpty aria-hidden="true" />
                 </UiEmptyMedia>
-                <UiEmptyTitle>暂无速报</UiEmptyTitle>
-                <UiEmptyDescription>新内容还在路上。</UiEmptyDescription>
+                <UiEmptyTitle>{{ activeKind ? '没有匹配的速报' : '暂无速报' }}</UiEmptyTitle>
+                <UiEmptyDescription>{{ activeKind ? '试试切换其他类型，或查看全部速报。' : '新内容还在路上。' }}</UiEmptyDescription>
             </UiEmptyHeader>
+            <UiEmptyContent v-if="activeKind">
+                <UiButton to="/news" variant="outline">
+                    查看全部速报
+                </UiButton>
+            </UiEmptyContent>
         </UiEmpty>
 
         <template v-else>
@@ -48,6 +63,7 @@ defineProps<Props>()
                 :page-size="paginationPageSize"
                 :total="newsPage.total"
                 base-path="/news"
+                :query="filterQuery"
             />
         </template>
     </main>

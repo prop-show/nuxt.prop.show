@@ -1,11 +1,18 @@
 <script setup lang="ts">
+import type { SeriesProgress } from '@/utils/series-progress'
 import IconArrowRight from '~icons/tabler/arrow-right'
 import IconPlayerPlayFilled from '~icons/tabler/player-play-filled'
 import { seriesConfig } from '@/series-config'
 
-defineProps<{ count: number }>()
+const props = defineProps<{
+    count: number
+    progress?: SeriesProgress
+}>()
 
 const phases = seriesConfig.yisi.phases
+
+const visitedCount = computed(() => props.progress?.visited.length ?? 0)
+const hasResume = computed(() => Boolean(props.progress?.lastPath && props.progress.lastEpisode !== undefined))
 
 function phaseRange(from: number, to: number) {
     const start = String(from).padStart(2, '0')
@@ -37,13 +44,29 @@ function phaseRange(from: number, to: number) {
 
             <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
                 <SiteLink
-                    v-if="count"
+                    v-if="count && hasResume && progress?.lastPath"
+                    :to="progress.lastPath"
+                    class="motion-button group inline-flex min-h-12 items-center gap-2.5 bg-primary px-5 text-sm font-bold text-black outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                    <IconPlayerPlayFilled aria-hidden="true" class="size-4" />
+                    继续学习 EP.{{ String(progress.lastEpisode).padStart(2, '0') }}
+                    <IconArrowRight aria-hidden="true" class="size-4 transition-transform group-hover:translate-x-1" />
+                </SiteLink>
+                <SiteLink
+                    v-else-if="count"
                     to="/videos/ys-00-starter"
                     class="motion-button group inline-flex min-h-12 items-center gap-2.5 bg-primary px-5 text-sm font-bold text-black outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                     <IconPlayerPlayFilled aria-hidden="true" class="size-4" />
                     从前言开始学习
                     <IconArrowRight aria-hidden="true" class="size-4 transition-transform group-hover:translate-x-1" />
+                </SiteLink>
+                <SiteLink
+                    v-if="count && hasResume"
+                    to="/videos/ys-00-starter"
+                    class="inline-flex min-h-11 items-center text-sm text-muted outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                    从前言开始
                 </SiteLink>
                 <a href="#curriculum" class="inline-flex min-h-11 items-center text-sm text-muted outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring">
                     浏览完整目录 ↓
@@ -54,7 +77,9 @@ function phaseRange(from: number, to: number) {
         <nav aria-label="课程阶段路线图" class="flex flex-col justify-between bg-elevated/55 p-6 sm:p-7 lg:ml-12">
             <div class="flex items-center justify-between gap-3 border-b border-default pb-3 text-[13px] text-muted">
                 <span class="font-medium text-highlighted">课程路线图</span>
-                <span class="font-mono tabular-nums">{{ phases.length }} 个阶段</span>
+                <span class="font-mono tabular-nums">
+                    {{ visitedCount > 0 ? `已看 ${visitedCount} / ${count} 集` : `${phases.length} 个阶段` }}
+                </span>
             </div>
 
             <ol class="mt-2 divide-y divide-default">

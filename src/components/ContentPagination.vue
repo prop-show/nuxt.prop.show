@@ -45,6 +45,7 @@ function pageLink(page: number) {
                         :to="page === 1 ? undefined : pageLink(1)"
                         :disabled="page === 1"
                         :aria-disabled="page === 1 || undefined"
+                        :aria-current="undefined"
                     >
                         <IconChevronsLeft aria-hidden="true" class="size-4" />
                     </component>
@@ -56,6 +57,7 @@ function pageLink(page: number) {
                         :to="page === 1 ? undefined : pageLink(page - 1)"
                         :disabled="page === 1"
                         :aria-disabled="page === 1 || undefined"
+                        :aria-current="undefined"
                         rel="prev"
                     >
                         <IconChevronLeft aria-hidden="true" class="size-4" />
@@ -70,7 +72,7 @@ function pageLink(page: number) {
                         :class="item.value === page ? 'bg-primary font-bold text-black' : 'text-muted hover:bg-elevated/60 hover:text-highlighted'"
                         :aria-label="`第 ${item.value} 页`"
                     >
-                        <SiteLink :to="pageLink(item.value)" preserve-scroll>
+                        <SiteLink :to="pageLink(item.value)" preserve-scroll :aria-current="item.value === page ? 'page' : undefined">
                             {{ item.value }}
                         </SiteLink>
                     </PaginationItem>
@@ -85,6 +87,7 @@ function pageLink(page: number) {
                         :to="page === totalPages ? undefined : pageLink(page + 1)"
                         :disabled="page === totalPages"
                         :aria-disabled="page === totalPages || undefined"
+                        :aria-current="undefined"
                         rel="next"
                     >
                         <IconChevronRight aria-hidden="true" class="size-4" />
@@ -97,6 +100,7 @@ function pageLink(page: number) {
                         :to="page === totalPages ? undefined : pageLink(totalPages)"
                         :disabled="page === totalPages"
                         :aria-disabled="page === totalPages || undefined"
+                        :aria-current="undefined"
                     >
                         <IconChevronsRight aria-hidden="true" class="size-4" />
                     </component>

@@ -1,16 +1,25 @@
 <script setup lang="ts">
 import type { Props } from '@/pages/series/yisi.server'
+import type { SeriesProgress } from '@/utils/series-progress'
 import IconRouteOff from '~icons/tabler/route-off'
 import SeriesYisiHero from '@/pages/series/_components/YisiHero.vue'
 import VideoList from '@/pages/videos/_components/List.vue'
 import { seriesConfig } from '@/series-config'
+import { readSeriesProgress } from '@/utils/series-progress'
 
 defineProps<Props>()
+
+const progress = ref<SeriesProgress>({ visited: [] })
+const visitedSet = computed(() => new Set(progress.value.visited))
+
+onMounted(() => {
+    progress.value = readSeriesProgress()
+})
 </script>
 
 <template>
     <main>
-        <SeriesYisiHero :count="seriesVideos.length" />
+        <SeriesYisiHero :count="seriesVideos.length" :progress />
 
         <section v-if="pending" id="curriculum" class="mt-10 mb-8 md:mt-16 md:mb-10">
             <div class="mb-6 flex items-end justify-between gap-3">
@@ -54,6 +63,7 @@ defineProps<Props>()
             index
             :phases="seriesConfig.yisi.phases"
             :show-phase-nav="false"
+            :visited-paths="visitedSet"
         />
     </main>
 </template>

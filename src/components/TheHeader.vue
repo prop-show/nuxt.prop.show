@@ -52,7 +52,9 @@ function isActive(to?: string) {
                 </SiteLink>
             </nav>
 
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <SiteSearch />
+
                 <ColorModeButton
                     class="size-11 justify-center"
                 />

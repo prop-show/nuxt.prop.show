@@ -19,9 +19,9 @@ defineProps<{ path: string }>()
                 <UiSkeleton class="h-4 w-16" />
             </div>
         </div>
-        <div v-else-if="path === '/works'">
+        <div v-else-if="path === '/works' || path === '/news'">
             <div class="flex min-h-11 flex-wrap items-center gap-6 border-b border-default">
-                <UiSkeleton v-for="author in 3" :key="author" class="h-4 w-20" />
+                <UiSkeleton v-for="tab in 3" :key="tab" class="h-4 w-20" />
             </div>
         </div>
 

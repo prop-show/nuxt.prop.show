@@ -3,22 +3,39 @@ import type { Props } from '@/pages/videos/[slug].server'
 import IconArrowLeft from '~icons/tabler/arrow-left'
 import IconArrowRight from '~icons/tabler/arrow-right'
 import IconBrandGithub from '~icons/tabler/brand-github'
+import IconChevronDown from '~icons/tabler/chevron-down'
 import IconRoute from '~icons/tabler/route'
 import IconVideoOff from '~icons/tabler/video-off'
 import VideoPlatformButtons from '@/pages/videos/_components/PlatformButtons.vue'
 
 import { useArchiveBack } from '@/utils/archive-back'
 import { contentDate, contentDateText } from '@/utils/content-date'
+import { recordSeriesVisit } from '@/utils/series-progress'
 import { videoNumberLabel } from '@/utils/video'
 
 const props = defineProps<Props>()
 
 const backTo = useArchiveBack('/videos')
 const hasBody = computed(() => Boolean(props.video?.html?.trim()))
+const phaseMenuOpen = ref(false)
+
+function trackVisit() {
+    if (props.isYisiSeries && props.video)
+        recordSeriesVisit(props.video.path, props.displayEpisode, props.video.title)
+}
+
+onMounted(trackVisit)
+
+watch(() => props.video?.path, () => {
+    phaseMenuOpen.value = false
+    trackVisit()
+})
 </script>
 
 <template>
     <main class="mx-auto max-w-3xl">
+        <ReadingProgress />
+
         <div class="my-8 md:my-12">
             <SiteLink :to="backTo" class="group -my-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring">
                 <IconArrowLeft aria-hidden="true" class="size-4 transition-transform group-hover:-translate-x-1" />
@@ -63,18 +80,37 @@ const hasBody = computed(() => Boolean(props.video?.html?.trim()))
                     {{ video.title }}
                 </h1>
 
-                <div class="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-[13px] text-muted">
-                    <span class="bg-elevated px-2 py-0.5 font-mono font-semibold text-highlighted tabular-nums">{{ videoNumberLabel(video) }}</span>
-                    <template v-if="video.date">
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[13px] text-muted">
+                    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-2">
+                        <span class="bg-elevated px-2 py-0.5 font-mono font-semibold text-highlighted tabular-nums">{{ videoNumberLabel(video) }}</span>
+                        <template v-if="video.date">
+                            <span aria-hidden="true">·</span>
+                            <time :datetime="contentDate(video.date)?.toISOString()" class="font-mono tabular-nums">{{ contentDateText(video.date) }}</time>
+                        </template>
                         <span aria-hidden="true">·</span>
-                        <time :datetime="contentDate(video.date)?.toISOString()" class="font-mono tabular-nums">{{ contentDateText(video.date) }}</time>
-                    </template>
-                    <span aria-hidden="true">·</span>
-                    <span>{{ video.category }}</span>
-                    <template v-if="video.series">
-                        <span aria-hidden="true">·</span>
-                        <span>{{ video.series }}</span>
-                    </template>
+                        <SiteLink
+                            :to="{ path: '/videos', query: { category: video.category } }"
+                            class="outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                            {{ video.category }}
+                        </SiteLink>
+                        <template v-if="video.series">
+                            <span aria-hidden="true">·</span>
+                            <SiteLink
+                                v-if="isYisiSeries"
+                                to="/series/yisi"
+                                class="outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
+                            >
+                                {{ video.series }}
+                            </SiteLink>
+                            <span v-else>{{ video.series }}</span>
+                        </template>
+                        <template v-if="readingMinutes > 0">
+                            <span aria-hidden="true">·</span>
+                            <span class="tabular-nums">约 {{ readingMinutes }} 分钟阅读</span>
+                        </template>
+                    </div>
+                    <CopyLinkButton />
                 </div>
 
                 <p v-if="video.description" class="mt-5 text-base leading-8 text-muted">
@@ -102,24 +138,86 @@ const hasBody = computed(() => Boolean(props.video?.html?.trim()))
                     </UiButton>
                 </section>
 
-                <TagList :tags="video.tags" size="md" class="mt-6 items-center" />
+                <TagList :tags="video.tags" size="md" link-base="/videos" class="mt-6 items-center" />
             </header>
 
             <section v-if="isYisiSeries || hasBody" class="my-10 space-y-8">
-                <SiteLink
-                    v-if="isYisiSeries"
-                    to="/series/yisi"
-                    class="studio-card group flex items-center justify-between bg-elevated/55 p-5 font-bold outline-none hover:bg-elevated focus-visible:ring-2 focus-visible:ring-ring sm:p-6"
+                <div
+                    v-if="isYisiSeries && seriesContext"
+                    class="bg-elevated/55 p-5 sm:p-6"
                 >
-                    <span>
-                        <span class="flex items-center gap-2 text-[13px] font-medium text-muted">
-                            <span class="inline-block size-2 bg-primary ring-1 ring-black/15 dark:ring-0" aria-hidden="true" />
-                            专题实战系列
-                        </span>
-                        <span class="mt-1.5 block text-highlighted transition-colors group-hover:text-primary">查看「{{ video.series }}」完整课程目录</span>
-                    </span>
-                    <IconRoute aria-hidden="true" class="size-5 shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary" />
-                </SiteLink>
+                    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                        <div class="min-w-0">
+                            <span class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-muted">
+                                <span class="inline-block size-2 bg-primary ring-1 ring-black/15 dark:ring-0" aria-hidden="true" />
+                                <span>专题实战系列</span>
+                                <span aria-hidden="true">·</span>
+                                <span class="font-mono tabular-nums">阶段 0{{ seriesContext.phaseNumber }} {{ seriesContext.phaseTitle }}</span>
+                            </span>
+                            <div class="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                                <SiteLink
+                                    to="/series/yisi"
+                                    class="font-bold text-highlighted outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
+                                >
+                                    {{ video.series }}：从零构建完整产品
+                                </SiteLink>
+                                <span class="font-mono text-xs tabular-nums text-muted">
+                                    第 {{ seriesContext.position }} / {{ seriesContext.total }} 集
+                                </span>
+                            </div>
+                        </div>
+
+                        <SiteLink
+                            to="/series/yisi"
+                            class="group inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-muted outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                            完整目录
+                            <IconRoute aria-hidden="true" class="size-4 transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+                        </SiteLink>
+                    </div>
+
+                    <div class="mt-4 h-1 w-full bg-default" aria-hidden="true">
+                        <div
+                            class="h-full bg-primary"
+                            :style="{ width: `${Math.round((seriesContext.position / seriesContext.total) * 100)}%` }"
+                        />
+                    </div>
+
+                    <div v-if="seriesContext.phaseVideos.length > 1" class="mt-3 border-t border-default pt-3">
+                        <button
+                            type="button"
+                            :aria-expanded="phaseMenuOpen"
+                            class="flex w-full items-center justify-between gap-2 text-left text-[13px] font-medium text-muted outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
+                            @click="phaseMenuOpen = !phaseMenuOpen"
+                        >
+                            <span>本阶段目录（{{ seriesContext.phaseVideos.length }} 集）</span>
+                            <IconChevronDown
+                                aria-hidden="true"
+                                class="size-4 transition-transform"
+                                :class="phaseMenuOpen ? 'rotate-180' : ''"
+                            />
+                        </button>
+
+                        <ol v-if="phaseMenuOpen" class="mt-2.5 divide-y divide-default border-t border-default">
+                            <li v-for="episode in seriesContext.phaseVideos" :key="episode.path">
+                                <SiteLink
+                                    :to="episode.path"
+                                    :aria-current="episode.path === video.path ? 'page' : undefined"
+                                    class="flex min-h-10 items-baseline gap-3 py-2 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                                    :class="episode.path === video.path ? 'font-bold text-primary' : 'text-toned hover:text-highlighted'"
+                                >
+                                    <span class="shrink-0 font-mono text-xs tabular-nums" :class="episode.path === video.path ? 'text-primary' : 'text-muted'">
+                                        EP.{{ String(episode.episode).padStart(2, '0') }}
+                                    </span>
+                                    <span class="min-w-0 truncate">{{ episode.title }}</span>
+                                    <span v-if="episode.path === video.path" class="ml-auto shrink-0 text-xs font-normal text-muted">
+                                        当前
+                                    </span>
+                                </SiteLink>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
 
                 <article v-if="hasBody" class="min-w-0 border-t border-default pt-7">
                     <h2 class="mb-6 text-lg leading-[1.4] font-bold lg:text-xl">

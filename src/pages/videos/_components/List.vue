@@ -16,6 +16,8 @@ const props = withDefaults(defineProps<{
     phases?: readonly { title: string, from: number, to: number }[]
     /** 列表上方是否显示分段锚点导航（若页头已有路线图可关闭）。 */
     showPhaseNav?: boolean
+    /** 本地记录的已看路径集合，仅用于系列目录回访提示。 */
+    visitedPaths?: ReadonlySet<string>
 }>(), {
     unit: '期',
     numbering: 'global',
@@ -73,7 +75,7 @@ const groups = computed(() => {
                     </span>
                     <span class="font-mono font-normal tabular-nums text-muted">{{ group.videos.length }} {{ unit }}</span>
                 </div>
-                <VideoCard v-for="video in group.videos" :key="video.stem" :video="video" :numbering :index />
+                <VideoCard v-for="video in group.videos" :key="video.stem" :video="video" :numbering :index :visited="visitedPaths?.has(video.path)" />
             </template>
         </TransitionGroup>
     </section>

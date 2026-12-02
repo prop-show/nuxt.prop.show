@@ -344,3 +344,62 @@ html.dark .shiki,
 html.dark .shiki span {
     color: var(--shiki-dark) !important;
 }
+
+.code-block-shell .shiki {
+    margin: 0 !important;
+    overflow-x: auto;
+    padding: 1rem 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.7;
+}
+
+.code-block-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border: 1px solid var(--border);
+    border-bottom: 0;
+    background-color: var(--muted);
+    padding: 0.35rem 0.75rem 0.35rem 1rem;
+}
+
+.dark .code-block-bar {
+    background-color: var(--color-neutral-800);
+}
+
+.code-block-lang {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+}
+
+.code-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2rem;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    background-color: transparent;
+    cursor: pointer;
+    outline: none;
+    transition: color var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) var(--motion-ease);
+}
+
+.code-copy-btn:hover {
+    color: var(--foreground-highlighted);
+    background-color: var(--surface-elevated);
+}
+
+.code-copy-btn:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
+}
+
+.code-copy-btn[data-copied='true'] {
+    color: var(--primary-text);
+    font-weight: 600;
+}

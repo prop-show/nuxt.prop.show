@@ -22,12 +22,18 @@ onBeforeUnmount(() => clearTimeout(loadingTimer))
 
 <template>
     <div class="mx-auto min-h-svh w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+        <a
+            href="#main-content"
+            class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-black focus:ring-2 focus:ring-ring focus:outline-none"
+        >
+            跳到正文
+        </a>
         <TheHeader />
         <p class="sr-only" role="status" aria-live="polite">
             {{ showLoading ? '正在加载页面' : '' }}
         </p>
         <div v-if="showLoading" class="fixed inset-x-0 top-0 z-50 h-1 bg-primary" aria-hidden="true" />
-        <div :aria-busy="isLoading" class="relative">
+        <div id="main-content" :aria-busy="isLoading" class="relative">
             <PageLoadingSkeleton v-if="showLoading && changingPage" :path="targetPath" />
             <Transition name="content-ready">
                 <div v-show="!(showLoading && changingPage)">
@@ -35,6 +41,7 @@ onBeforeUnmount(() => clearTimeout(loadingTimer))
                 </div>
             </Transition>
         </div>
+        <BackToTop />
         <TheFooter />
     </div>
 </template>

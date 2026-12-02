@@ -5,6 +5,7 @@ import IconArrowRight from '~icons/tabler/arrow-right'
 import IconExternalLink from '~icons/tabler/external-link'
 import IconSatelliteOff from '~icons/tabler/satellite-off'
 import { useArchiveBack } from '@/utils/archive-back'
+import { contentDateText } from '@/utils/content-date'
 
 defineProps<Props>()
 
@@ -13,6 +14,8 @@ const backTo = useArchiveBack('/news')
 
 <template>
     <main class="mx-auto max-w-3xl">
+        <ReadingProgress />
+
         <div class="my-8 md:my-12">
             <SiteLink :to="backTo" class="group -my-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring">
                 <IconArrowLeft aria-hidden="true" class="size-4 transition-transform group-hover:-translate-x-1" />
@@ -41,24 +44,31 @@ const backTo = useArchiveBack('/news')
                     {{ letter.title }}
                 </h1>
 
-                <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-muted">
-                    <span
-                        v-if="letter.kind"
-                        class="inline-flex items-center bg-primary px-2 py-0.5 text-xs font-bold text-black"
-                    >
-                        {{ letter.kind }}
-                    </span>
-                    <time :datetime="letter.date" class="font-mono tabular-nums">{{ publishedAt.date }} {{ publishedAt.time }}</time>
-                    <template v-if="letter.source">
-                        <span aria-hidden="true">·</span>
-                        <SiteLink
-                            :to="letter.source"
-                            class="inline-flex items-center gap-1 underline decoration-default underline-offset-4 outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[13px] text-muted">
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                        <span
+                            v-if="letter.kind"
+                            class="inline-flex items-center bg-primary px-2 py-0.5 text-xs font-bold text-black"
                         >
-                            原始来源
-                            <IconExternalLink aria-hidden="true" class="size-3.5" />
-                        </SiteLink>
-                    </template>
+                            {{ letter.kind }}
+                        </span>
+                        <time :datetime="letter.date" class="font-mono tabular-nums">{{ publishedAt.date }} {{ publishedAt.time }}</time>
+                        <template v-if="readingMinutes > 0">
+                            <span aria-hidden="true">·</span>
+                            <span class="tabular-nums">约 {{ readingMinutes }} 分钟阅读</span>
+                        </template>
+                        <template v-if="letter.source">
+                            <span aria-hidden="true">·</span>
+                            <SiteLink
+                                :to="letter.source"
+                                class="inline-flex items-center gap-1 underline decoration-default underline-offset-4 outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
+                            >
+                                原始来源
+                                <IconExternalLink aria-hidden="true" class="size-3.5" />
+                            </SiteLink>
+                        </template>
+                    </div>
+                    <CopyLinkButton />
                 </div>
             </header>
 
@@ -66,7 +76,60 @@ const backTo = useArchiveBack('/news')
                 <Content :value="letter" />
             </article>
 
-            <footer class="mb-12 flex flex-wrap items-center justify-between gap-4 border-t border-default pt-6">
+            <nav
+                v-if="previousNews || nextNews"
+                aria-label="相邻速报"
+                class="mb-12 grid border-y border-default"
+                :class="previousNews && nextNews ? 'md:grid-cols-2' : ''"
+            >
+                <SiteLink
+                    v-if="previousNews"
+                    :to="previousNews.path"
+                    class="content-link group flex min-h-32 flex-col justify-between p-5 outline-none transition-colors hover:bg-elevated/55 focus-visible:bg-elevated/55 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                    :class="nextNews ? 'border-b border-default md:border-r md:border-b-0' : ''"
+                >
+                    <div class="flex items-center gap-2 text-sm text-muted">
+                        <IconArrowLeft aria-hidden="true" class="size-4 transition-transform group-hover:-translate-x-1" />
+                        上一条
+                    </div>
+                    <div class="mt-3">
+                        <div class="flex items-center gap-2 font-mono text-xs tabular-nums text-muted">
+                            <span v-if="previousNews.kind" class="bg-primary px-1.5 py-0.5 font-sans text-[11px] font-bold text-black">
+                                {{ previousNews.kind }}
+                            </span>
+                            <span>{{ contentDateText(previousNews.date) }}</span>
+                        </div>
+                        <div class="mt-1.5 line-clamp-2 font-bold text-highlighted transition-colors group-hover:text-primary">
+                            {{ previousNews.title }}
+                        </div>
+                    </div>
+                </SiteLink>
+
+                <SiteLink
+                    v-if="nextNews"
+                    :to="nextNews.path"
+                    class="content-link group flex min-h-32 flex-col items-end justify-between p-5 text-right outline-none transition-colors hover:bg-elevated/55 focus-visible:bg-elevated/55 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                    :class="previousNews ? 'md:col-start-2' : ''"
+                >
+                    <div class="flex items-center gap-2 text-sm text-muted">
+                        下一条
+                        <IconArrowRight aria-hidden="true" class="size-4 transition-transform group-hover:translate-x-1" />
+                    </div>
+                    <div class="mt-3">
+                        <div class="flex items-center justify-end gap-2 font-mono text-xs tabular-nums text-muted">
+                            <span>{{ contentDateText(nextNews.date) }}</span>
+                            <span v-if="nextNews.kind" class="bg-primary px-1.5 py-0.5 font-sans text-[11px] font-bold text-black">
+                                {{ nextNews.kind }}
+                            </span>
+                        </div>
+                        <div class="mt-1.5 line-clamp-2 font-bold text-highlighted transition-colors group-hover:text-primary">
+                            {{ nextNews.title }}
+                        </div>
+                    </div>
+                </SiteLink>
+            </nav>
+
+            <footer class="mb-12 flex flex-wrap items-center justify-between gap-4 pt-2">
                 <SiteLink :to="backTo" class="group inline-flex min-h-11 items-center gap-2 text-sm text-muted outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring">
                     <IconArrowLeft aria-hidden="true" class="size-4 transition-transform group-hover:-translate-x-1" />
                     返回速报列表

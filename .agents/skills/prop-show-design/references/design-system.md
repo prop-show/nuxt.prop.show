@@ -68,17 +68,19 @@ Use actual source when implementation and this reference diverge. Record intenti
 ### Archive: browse and choose
 
 - Split magazine header (title left, concise description right, bottom hairline rule).
-- Editorial tab rail (`border-b border-default`) for primary category/author filters with real tabular counts and a flush `3px` Signal Yellow bottom indicator on the active tab; no heavy boxed filter buttons.
+- Editorial tab rail (`border-b border-default`) for primary category/author/kind filters (`/videos`, `/news`, `/works`) with real tabular counts and a flush `3px` Signal Yellow bottom indicator on the active tab; no heavy boxed filter buttons.
+- Global search (`SiteSearch` via `⌘K` / `/` or header button) lazily loads `/api/search.json` and uses the same editorial tab rail and crisp borderless/hairline rows across videos, series, news, and works.
 - On `/videos`, tags live in a soft-tinted collapsible tray (`bg-elevated/55`) toggled from the right side of the same rail, using borderless paper chips with solid Signal Yellow active chips and quick `×` clear.
 - Each medium keeps its distinct scan pattern: `/videos` uses a left-rail light monospace episode number (`27 / 期`), `/news` uses a left monospace date column + yellow `周报` badge + arrow, and `/works` uses a 2-column soft-tinted studio card grid (`bg-elevated/55`).
 - Pagination sits below a single top hairline rule (`border-t border-default`), updates the URL, retains filters, and highlights the active page in solid Signal Yellow with monospace tabular numerals.
 
 ### Details: read or watch
 
-- Return link (normal tracking, 44px hit area, visible focus ring), natural title, pill-free or subtle elevated metadata badge, then content or viewing/source actions separated from prose by a crisp `1px` hairline.
+- Return link (normal tracking, 44px hit area, visible focus ring), natural title, pill-free or subtle elevated metadata badge (with truthful estimated reading time and one-click `复制链接`), then content or viewing/source actions separated from prose by a crisp `1px` hairline.
+- Prose (`Content.vue`) adds a hairline code-block toolbar (language label + accessible `复制` button) and a collapsible `本文目录` strip when an article has 3 or more headings, paired with a thin `2px` top `ReadingProgress` bar on detail pages.
 - No oversized number/type panel, archive status sidebar, boilerplate filler sentences or duplicate article label.
-- Watch and repository actions stay close to the title. News details surface the yellow `周报` badge alongside date and source.
-- Bottom navigation uses balanced left/right actions (prev/next cards on videos; return + all-items links on news and works) without double hairlines above the global footer.
+- Watch and repository actions stay close to the title. Video detail tags link back to `/videos?tag=...`; `乙巳` series videos show their phase context, progress bar, and collapsible sibling-episode list. News details surface the yellow `周报` badge alongside date and source, and end with balanced prev/next dispatch cards; work details end with a 2-card `更多工作室作品` shelf.
+- Bottom navigation uses balanced left/right actions (prev/next cards on videos and news; return + all-items links on works) without double hairlines above the global footer.
 - Skeleton geometry across `HomePageSkeleton`, `ArchivePageSkeleton`, `DetailPageSkeleton`, `StaticPageSkeleton`, and page-level `pending` states matches the exact implemented layout.
 - Tags render through `TagList` everywhere, so a tag looks the same in a work card and on a video detail.
 - Video cards accept an optional `cover` image (`cover:` in the frontmatter, file under `public/`). Without one, no thumbnail space is reserved. Never substitute invented art.

@@ -1,4 +1,4 @@
-import type { CloudEnv } from 'void'
+import type { CloudContext, CloudEnv } from 'void'
 import type { Props } from '@/pages/videos/index.server'
 import { Hono } from 'hono'
 import { describe, expect, it } from 'vitest'
@@ -79,7 +79,7 @@ describe('seoHead', () => {
 
 describe('video archive SEO', () => {
     const app = new Hono<CloudEnv>()
-    app.get('/videos', async c => c.json(head(c, await loader(c) as Props)))
+    app.get('/videos', async c => c.json(head(c as unknown as CloudContext, await loader(c as unknown as CloudContext) as Props)))
 
     it('noindexes empty filters while retaining their canonical', async () => {
         const response = await app.request('/videos?tag=seo-missing-tag&ignored=value&page=99')
@@ -99,7 +99,7 @@ describe('video archive SEO', () => {
 
 describe('video detail series metadata', () => {
     const app = new Hono<CloudEnv>()
-    app.get('/videos/:slug', async c => c.json(videoHead(c, await videoLoader(c) as import('@/pages/videos/[slug].server').Props)))
+    app.get('/videos/:slug', async c => c.json(videoHead(c as unknown as CloudContext, await videoLoader(c as unknown as CloudContext) as import('@/pages/videos/[slug].server').Props)))
 
     it('shares series and episode context across SEO, social metadata and JSON-LD', async () => {
         const video = videos.find(video => video.series && video.episode === 0)!
