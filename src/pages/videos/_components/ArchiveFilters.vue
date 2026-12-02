@@ -62,11 +62,11 @@ function applyFilter(type: 'category' | 'tag', value?: string) {
     <section aria-label="视频筛选">
         <SiteLink
             to="/series/yisi"
-            class="studio-card group mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 bg-elevated/55 px-5 py-3.5 text-sm outline-none hover:bg-elevated focus-visible:ring-2 focus-visible:ring-ring"
+            class="studio-card group mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-5 py-3.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
             <span class="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span class="inline-flex items-center gap-2 text-[13px] text-muted">
-                    <span class="inline-block size-2 bg-primary ring-1 ring-black/15 dark:ring-0" aria-hidden="true" />
+                    <span class="inline-block size-2 rounded-xs bg-primary ring-1 ring-black/15 dark:ring-0" aria-hidden="true" />
                     专题实战系列
                 </span>
                 <span class="min-w-0 font-bold text-highlighted transition-colors group-hover:text-primary">
@@ -127,7 +127,7 @@ function applyFilter(type: 'category' | 'tag', value?: string) {
                 >
                     <IconTag aria-hidden="true" class="size-4" />
                     <span>标签</span>
-                    <span v-if="activeTag" class="bg-primary px-1.5 py-0.5 text-xs font-bold text-black">{{ activeTag }}</span>
+                    <span v-if="activeTag" class="rounded-xs bg-primary px-1.5 py-0.5 text-xs font-bold text-primary-foreground">{{ activeTag }}</span>
                     <IconChevronDown aria-hidden="true" class="size-4 transition-transform" :class="tagsOpen ? 'rotate-180' : ''" />
                 </button>
             </div>
@@ -136,14 +136,14 @@ function applyFilter(type: 'category' | 'tag', value?: string) {
         <div
             v-if="tagsOpen"
             id="video-tag-tray"
-            class="mt-3 bg-elevated/55 p-4 sm:p-5"
+            class="ch-panel mt-3 p-4 sm:p-5"
         >
             <div class="flex flex-wrap items-center gap-2" role="group" aria-label="按标签筛选">
                 <button
                     type="button"
-                    class="motion-button inline-flex min-h-10 items-center px-3 text-[13px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
+                    class="motion-button inline-flex min-h-10 items-center rounded-sm border px-3 text-[13px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
                     :aria-pressed="!activeTag"
-                    :class="!activeTag ? 'bg-primary font-semibold text-black' : 'bg-default text-toned hover:text-highlighted'"
+                    :class="!activeTag ? 'border-transparent bg-primary font-semibold text-primary-foreground' : 'border-default bg-elevated/60 text-toned hover:border-accented hover:text-highlighted'"
                     @click="applyFilter('tag')"
                 >
                     全部标签
@@ -154,9 +154,9 @@ function applyFilter(type: 'category' | 'tag', value?: string) {
                     type="button"
                     :data-tag="tag.name"
                     :disabled="!tag.count && tag.name !== activeTag"
-                    class="motion-button inline-flex min-h-10 items-center gap-1.5 px-3 text-[13px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-35"
+                    class="motion-button inline-flex min-h-10 items-center gap-1.5 rounded-sm border px-3 text-[13px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-35"
                     :aria-pressed="tag.name === activeTag"
-                    :class="tag.name === activeTag ? 'bg-primary font-semibold text-black' : 'bg-default text-toned hover:text-highlighted'"
+                    :class="tag.name === activeTag ? 'border-transparent bg-primary font-semibold text-primary-foreground' : 'border-default bg-elevated/60 text-toned hover:border-accented hover:text-highlighted'"
                     @click="applyFilter('tag', tag.name === activeTag ? undefined : tag.name)"
                 >
                     <span>{{ tag.name }}</span>

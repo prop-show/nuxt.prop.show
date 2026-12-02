@@ -12,10 +12,10 @@ defineProps<{
 <template>
     <SiteLink
         :to="work.path"
-        class="studio-card group flex min-w-0 flex-col justify-between bg-elevated/55 p-6 outline-none hover:bg-elevated focus-visible:ring-2 focus-visible:ring-ring sm:p-7"
+        class="studio-card group flex min-w-0 flex-col justify-between p-6 outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-7"
     >
         <div class="min-w-0">
-            <p class="text-[13px] leading-6 text-muted">
+            <p class="text-[13px] leading-6 font-medium text-primary">
                 {{ work.type }}
             </p>
             <h3 class="mt-1.5 text-xl leading-[1.4] font-bold text-highlighted transition-colors group-hover:text-primary sm:text-[22px]">

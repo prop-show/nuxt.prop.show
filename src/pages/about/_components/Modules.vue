@@ -35,12 +35,11 @@ const modules = [
                 技术速报
             </SiteLink>则同步记录框架、工具与开源动态。
         </p>
-        <ul class="grid divide-y divide-default border-y border-default md:grid-cols-3 md:divide-x md:divide-y-0">
-            <li v-for="(module, index) in modules" :key="module.title" class="min-w-0">
+        <ul class="grid gap-4 md:grid-cols-3">
+            <li v-for="module in modules" :key="module.title" class="min-w-0">
                 <SiteLink
                     :to="module.to"
-                    class="content-link group flex h-full flex-col justify-between py-6 outline-none transition-colors hover:bg-elevated/45 focus-visible:bg-elevated/45 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring md:px-6 md:py-7"
-                    :class="[index === 0 ? 'md:pl-0' : '', index === modules.length - 1 ? 'md:pr-0' : '']"
+                    class="studio-card group flex h-full flex-col justify-between p-6 outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                     <div>
                         <span class="font-mono text-2xl leading-none font-light text-muted tabular-nums transition-colors group-hover:text-primary">

@@ -61,13 +61,13 @@ const groups = computed(() => {
             </a>
         </nav>
 
-        <TransitionGroup name="archive" tag="div" class="overflow-hidden border-y border-default">
+        <TransitionGroup name="archive" tag="div" class="ch-panel overflow-hidden">
             <template v-for="(group, groupIndex) in groups" :key="group.title || 'all'">
                 <div
                     v-if="group.title"
                     :id="`phase-${groupIndex}`"
                     :key="`phase-${groupIndex}`"
-                    class="flex scroll-mt-24 items-center justify-between border-b border-default bg-elevated/45 py-2.5 text-[13px] font-semibold text-toned"
+                    class="flex scroll-mt-24 items-center justify-between border-b border-default bg-elevated/60 px-5 py-2.5 text-[13px] font-semibold text-toned"
                 >
                     <span class="flex items-center gap-2.5">
                         <span class="font-mono text-xs font-normal text-muted tabular-nums">0{{ groupIndex + 1 }}</span>

@@ -26,8 +26,8 @@ defineProps<Props>()
                 <UiSkeleton class="h-4 w-20" />
             </div>
 
-            <div class="border-y border-default">
-                <div v-for="index in 4" :key="index" class="grid gap-y-2 border-b border-default py-6 last:border-b-0 sm:grid-cols-[7.5rem_minmax(0,1fr)_1.25rem] sm:gap-x-6 sm:py-7">
+            <div class="ch-panel overflow-hidden">
+                <div v-for="index in 4" :key="index" class="grid gap-y-2 border-b border-default px-5 py-6 last:border-b-0 sm:grid-cols-[7.5rem_minmax(0,1fr)_1.25rem] sm:gap-x-6 sm:px-6 sm:py-7">
                     <UiSkeleton class="h-5 w-24" />
                     <div class="min-w-0">
                         <UiSkeleton class="h-[31px] w-3/5" />

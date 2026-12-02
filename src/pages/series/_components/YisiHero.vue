@@ -26,14 +26,14 @@ function phaseRange(from: number, to: number) {
         <div class="flex min-w-0 flex-col justify-between lg:border-r lg:border-default lg:pr-12">
             <div>
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] text-muted">
-                    <span class="inline-flex items-center gap-2 bg-elevated px-2 py-0.5 font-medium text-highlighted">
-                        <span class="inline-block size-2 bg-primary ring-1 ring-black/15 dark:ring-0" aria-hidden="true" />
+                    <span class="ch-badge gap-2 font-sans font-medium text-highlighted">
+                        <span class="inline-block size-2 rounded-xs bg-primary ring-1 ring-black/15 dark:ring-0" aria-hidden="true" />
                         专题实战系列
                     </span>
                     <span class="font-mono tabular-nums">共 {{ count }} 集 · 按顺序学习</span>
                 </div>
 
-                <h1 class="mt-5 max-w-2xl text-3xl leading-[1.2] font-bold tracking-tight sm:text-4xl lg:text-5xl">
+                <h1 class="mt-5 max-w-2xl text-3xl leading-[1.2] font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
                     乙巳：从零构建完整产品
                 </h1>
 
@@ -46,7 +46,7 @@ function phaseRange(from: number, to: number) {
                 <SiteLink
                     v-if="count && hasResume && progress?.lastPath"
                     :to="progress.lastPath"
-                    class="motion-button group inline-flex min-h-12 items-center gap-2.5 bg-primary px-5 text-sm font-bold text-black outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    class="ch-cta-primary motion-button group inline-flex min-h-12 items-center gap-2.5 px-5 text-sm font-bold outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                     <IconPlayerPlayFilled aria-hidden="true" class="size-4" />
                     继续学习 EP.{{ String(progress.lastEpisode).padStart(2, '0') }}
@@ -55,7 +55,7 @@ function phaseRange(from: number, to: number) {
                 <SiteLink
                     v-else-if="count"
                     to="/videos/ys-00-starter"
-                    class="motion-button group inline-flex min-h-12 items-center gap-2.5 bg-primary px-5 text-sm font-bold text-black outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    class="ch-cta-primary motion-button group inline-flex min-h-12 items-center gap-2.5 px-5 text-sm font-bold outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                     <IconPlayerPlayFilled aria-hidden="true" class="size-4" />
                     从前言开始学习
@@ -74,7 +74,7 @@ function phaseRange(from: number, to: number) {
             </div>
         </div>
 
-        <nav aria-label="课程阶段路线图" class="flex flex-col justify-between bg-elevated/55 p-6 sm:p-7 lg:ml-12">
+        <nav aria-label="课程阶段路线图" class="ch-panel flex flex-col justify-between p-6 sm:p-7 lg:ml-12">
             <div class="flex items-center justify-between gap-3 border-b border-default pb-3 text-[13px] text-muted">
                 <span class="font-medium text-highlighted">课程路线图</span>
                 <span class="font-mono tabular-nums">

@@ -26,12 +26,12 @@ onMounted(() => {
                 <UiSkeleton class="h-8 w-44 lg:h-9" />
                 <UiSkeleton class="h-5 w-24" />
             </div>
-            <div class="border-y border-default">
-                <div class="flex items-center justify-between border-b border-default bg-elevated/45 py-2.5">
+            <div class="ch-panel overflow-hidden">
+                <div class="flex items-center justify-between border-b border-default bg-elevated/60 px-5 py-2.5">
                     <UiSkeleton class="h-4 w-20" />
                     <UiSkeleton class="h-4 w-10" />
                 </div>
-                <div v-for="index in 5" :key="index" class="grid gap-y-2 border-b border-default py-4 last:border-b-0 md:grid-cols-[4.5rem_minmax(0,1fr)_auto] md:items-center md:gap-x-6">
+                <div v-for="index in 5" :key="index" class="grid gap-y-2 border-b border-default px-5 py-4 last:border-b-0 md:grid-cols-[4.5rem_minmax(0,1fr)_auto] md:items-center md:gap-x-6">
                     <UiSkeleton class="h-4 w-12" />
                     <UiSkeleton class="h-6 w-3/5" />
                     <div class="flex gap-4">

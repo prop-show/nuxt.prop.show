@@ -207,22 +207,22 @@ onBeforeUnmount(() => {
             type="button"
             aria-label="搜索全站内容"
             aria-keyshortcuts="Meta+K Control+K /"
-            class="motion-button inline-flex min-h-11 items-center gap-2 border border-transparent px-2.5 text-sm text-muted outline-none transition-colors hover:bg-elevated/70 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring sm:border-default sm:bg-elevated/45 sm:px-3"
+            class="motion-button inline-flex min-h-10 items-center gap-2 rounded-md border border-transparent px-2.5 text-sm text-muted outline-none transition-colors hover:border-accented hover:bg-elevated/70 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring sm:border-default sm:bg-card sm:px-3"
             @click="openSearch"
         >
             <IconSearch aria-hidden="true" class="size-4.5 shrink-0" />
             <span class="hidden sm:inline">搜索</span>
-            <kbd class="hidden font-mono text-[11px] text-dimmed sm:inline-block">{{ isMac ? '⌘K' : 'Ctrl K' }}</kbd>
+            <kbd class="hidden rounded-xs border border-default bg-elevated px-1.5 py-0.5 font-mono text-[11px] text-dimmed sm:inline-block">{{ isMac ? '⌘K' : 'Ctrl K' }}</kbd>
         </button>
 
         <DialogPortal>
             <DialogOverlay
                 data-slot="sheet-overlay"
-                class="fixed inset-0 z-50 bg-black/55"
+                class="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs"
             />
             <DialogContent
                 aria-label="站内搜索"
-                class="fixed top-[10vh] left-1/2 z-50 flex max-h-[80dvh] w-[calc(100vw-2rem)] max-w-2xl -translate-x-1/2 flex-col overflow-hidden border border-default bg-default shadow-2xl outline-none"
+                class="fixed top-[10vh] left-1/2 z-50 flex max-h-[80dvh] w-[calc(100vw-2rem)] max-w-2xl -translate-x-1/2 flex-col overflow-hidden rounded-lg border border-accented/70 bg-card shadow-2xl outline-none"
                 @open-auto-focus.prevent
                 @close-auto-focus="onCloseAutoFocus"
             >
@@ -257,7 +257,7 @@ onBeforeUnmount(() => {
                     </button>
                     <DialogClose
                         aria-label="关闭搜索"
-                        class="inline-flex h-8 shrink-0 items-center justify-center border border-default px-2 font-mono text-xs text-muted outline-none transition-colors hover:bg-elevated hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
+                        class="inline-flex h-8 shrink-0 items-center justify-center rounded-sm border border-default bg-elevated/60 px-2 font-mono text-xs text-muted outline-none transition-colors hover:border-accented hover:bg-elevated hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
                     >
                         ESC
                     </DialogClose>
@@ -293,10 +293,14 @@ onBeforeUnmount(() => {
                 </div>
 
                 <div ref="listRef" class="min-h-0 flex-1 overflow-y-auto" role="listbox" aria-label="搜索结果">
-                    <div v-if="loading" class="space-y-3 p-4">
-                        <div v-for="n in 4" :key="n" class="space-y-2 py-2">
-                            <UiSkeleton class="h-5 w-2/3" />
-                            <UiSkeleton class="h-4 w-4/5" />
+                    <div v-if="loading" class="divide-y divide-default">
+                        <div v-for="n in 4" :key="n" class="flex items-start gap-3.5 px-4 py-3.5">
+                            <UiSkeleton class="mt-0.5 size-8 shrink-0 rounded-sm" />
+                            <div class="min-w-0 flex-1 space-y-2">
+                                <UiSkeleton class="h-3.5 w-28" />
+                                <UiSkeleton class="h-4 w-2/3" />
+                                <UiSkeleton class="h-3.5 w-4/5" />
+                            </div>
                         </div>
                     </div>
 
@@ -337,7 +341,7 @@ onBeforeUnmount(() => {
                                 @click="selectItem(item)"
                             >
                                 <span
-                                    class="mt-0.5 flex size-8 shrink-0 items-center justify-center border border-default"
+                                    class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-sm border border-default"
                                     :class="item.kind === 'series' ? 'border-transparent bg-primary text-black' : 'bg-elevated/60 text-muted group-hover:text-highlighted'"
                                 >
                                     <component :is="kindIcon(item.kind)" aria-hidden="true" class="size-4" />
@@ -347,8 +351,8 @@ onBeforeUnmount(() => {
                                     <span class="flex min-w-0 items-center gap-x-2">
                                         <span
                                             v-if="item.badge"
-                                            class="inline-flex shrink-0 items-center px-1.5 py-0.5 font-mono text-[11px] tabular-nums"
-                                            :class="item.badge === '周报' || item.kind === 'series' ? 'bg-primary font-bold text-black' : 'bg-elevated text-toned'"
+                                            class="inline-flex shrink-0 items-center rounded-xs px-1.5 py-0.5 font-mono text-[11px] tabular-nums"
+                                            :class="item.badge === '周报' || item.kind === 'series' ? 'bg-primary font-bold text-black' : 'border border-default bg-elevated text-toned'"
                                         >
                                             {{ item.badge }}
                                         </span>

@@ -36,15 +36,17 @@ const rules = [
     <section class="my-12 md:my-16" aria-labelledby="usage-rules-heading">
         <SectionHeading title="使用规则" title-id="usage-rules-heading" />
 
-        <div class="grid gap-5 md:grid-cols-2">
+        <div class="grid gap-4 md:grid-cols-2">
             <article
                 v-for="rule in rules"
                 :key="rule.number"
-                class="min-w-0 bg-elevated/55 p-6"
+                class="ch-panel min-w-0 p-6"
             >
                 <div class="flex items-center justify-between gap-4">
-                    <component :is="rule.icon" class="size-5 text-primary" aria-hidden="true" />
-                    <span class="font-mono text-xs text-muted tabular-nums">{{ rule.number }}</span>
+                    <span class="flex size-9 items-center justify-center rounded-sm border border-default bg-elevated/60 text-primary">
+                        <component :is="rule.icon" class="size-5" aria-hidden="true" />
+                    </span>
+                    <span class="ch-badge text-muted">{{ rule.number }}</span>
                 </div>
                 <h3 class="mt-4 text-lg leading-[1.4] font-bold text-highlighted lg:text-xl">
                     {{ rule.title }}

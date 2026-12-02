@@ -31,7 +31,7 @@ const backTo = useArchiveBack('/works')
             <UiSkeleton class="h-4 w-24" />
             <UiSkeleton class="h-6 w-full" />
             <UiSkeleton class="h-6 w-2/3" />
-            <div class="flex flex-col gap-4 bg-elevated/55 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div class="ch-panel flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
                 <UiSkeleton class="h-6 w-32" />
                 <div class="flex flex-wrap gap-3">
                     <UiSkeleton class="h-11 w-full sm:w-36" />
@@ -71,7 +71,7 @@ const backTo = useArchiveBack('/works')
                 </h1>
                 <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[13px] text-muted">
                     <div class="flex flex-wrap items-center gap-x-2.5 gap-y-2">
-                        <span class="bg-elevated px-2 py-0.5 font-medium text-highlighted">{{ work.type }}</span>
+                        <span class="ch-badge font-sans font-medium text-highlighted">{{ work.type }}</span>
                         <template v-if="readingMinutes > 0">
                             <span aria-hidden="true">·</span>
                             <span class="tabular-nums">约 {{ readingMinutes }} 分钟阅读</span>
@@ -83,7 +83,7 @@ const backTo = useArchiveBack('/works')
                     {{ work.description }}
                 </p>
 
-                <div v-if="work.website || work.repository" class="mt-6 flex flex-col gap-4 bg-elevated/55 p-6 sm:flex-row sm:items-center sm:justify-between">
+                <div v-if="work.website || work.repository" class="ch-panel mt-6 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
                     <h2 class="text-base font-bold text-highlighted">
                         {{ work.website && work.repository ? '在线体验与源码' : work.website ? '在线体验' : '项目源码' }}
                     </h2>
@@ -170,10 +170,10 @@ const backTo = useArchiveBack('/works')
                         v-for="item in relatedWorks"
                         :key="item.stem"
                         :to="item.path"
-                        class="studio-card group flex min-w-0 flex-col justify-between bg-elevated/55 p-5 outline-none hover:bg-elevated focus-visible:ring-2 focus-visible:ring-ring"
+                        class="studio-card group flex min-w-0 flex-col justify-between p-5 outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                         <div class="min-w-0">
-                            <p class="text-xs text-muted">
+                            <p class="text-xs font-medium text-primary">
                                 {{ item.type }}
                             </p>
                             <h3 class="mt-1.5 text-base font-bold text-highlighted transition-colors group-hover:text-primary">

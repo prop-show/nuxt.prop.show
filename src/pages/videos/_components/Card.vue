@@ -46,7 +46,7 @@ const availablePlatforms = computed(() => siteConfig.platforms.filter(platform =
     <SiteLink
         v-if="index"
         :to="video.path"
-        class="content-link group grid gap-y-2 border-b border-default py-4 outline-none transition-colors last:border-b-0 hover:bg-elevated/55 focus-visible:bg-elevated/55 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring md:grid-cols-[4.5rem_minmax(0,1fr)_auto] md:items-center md:gap-x-6"
+        class="content-link group grid gap-y-2 border-b border-default px-5 py-4 outline-none transition-colors last:border-b-0 hover:bg-elevated/60 focus-visible:bg-elevated/60 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring md:grid-cols-[4.5rem_minmax(0,1fr)_auto] md:items-center md:gap-x-6"
     >
         <span class="inline-flex items-center gap-1.5 font-mono text-[13px] leading-6 text-muted tabular-nums">
             <span>{{ numbering === 'series' ? 'EP.' : '第' }}{{ String(displayEpisode).padStart(2, '0') }}{{ numbering === 'global' ? '期' : '' }}</span>
@@ -69,7 +69,7 @@ const availablePlatforms = computed(() => siteConfig.platforms.filter(platform =
     <SiteLink
         v-else
         :to="video.path"
-        class="content-link group grid gap-x-6 gap-y-3 border-b border-default py-7 outline-none transition-colors last:border-b-0 hover:bg-elevated/55 focus-visible:bg-elevated/55 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        class="content-link group grid gap-x-6 gap-y-3 border-b border-default px-5 py-6 outline-none transition-colors last:border-b-0 hover:bg-elevated/60 focus-visible:bg-elevated/60 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:px-6 sm:py-7"
         :class="video.cover ? 'sm:grid-cols-[4.5rem_minmax(0,1fr)_9rem] sm:items-start' : 'sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:items-start'"
     >
         <div class="flex items-baseline gap-1.5 sm:flex-col sm:gap-1 sm:pt-0.5">
@@ -110,7 +110,7 @@ const availablePlatforms = computed(() => siteConfig.platforms.filter(platform =
             width="480"
             height="270"
             loading="lazy"
-            class="aspect-video w-full bg-elevated object-cover"
+            class="aspect-video w-full rounded-sm border border-default bg-elevated object-cover"
         >
     </SiteLink>
 </template>

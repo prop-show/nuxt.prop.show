@@ -22,19 +22,19 @@ function availablePlatforms(video: Video) {
                 </SiteLink>
             </SectionHeading>
 
-            <div v-if="videos.length" class="grid divide-y divide-default border-y border-default md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div v-if="videos.length" class="grid gap-4 md:grid-cols-3">
                 <SiteLink
                     v-for="video in videos"
                     :key="video.stem"
                     :to="video.path"
-                    class="content-link group flex min-w-0 flex-col justify-between py-6 outline-none transition-colors hover:bg-elevated/45 focus-visible:bg-elevated/45 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring md:px-6 md:py-7 md:first:pl-0 md:last:pr-0"
+                    class="studio-card group flex min-w-0 flex-col justify-between p-5 outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-6"
                 >
                     <div>
                         <div class="flex items-baseline justify-between gap-3">
-                            <span class="font-mono text-3xl leading-none font-light tracking-tight text-muted tabular-nums transition-colors group-hover:text-primary">
+                            <span class="font-mono text-2xl leading-none font-light tracking-tight text-muted tabular-nums transition-colors group-hover:text-primary sm:text-3xl">
                                 {{ String(video.order).padStart(2, '0') }}
                             </span>
-                            <span class="truncate text-[13px] text-muted">
+                            <span class="ch-badge max-w-[60%] truncate font-sans text-muted">
                                 {{ video.category }}
                             </span>
                         </div>
@@ -48,7 +48,7 @@ function availablePlatforms(video: Video) {
                         </p>
                     </div>
 
-                    <div class="mt-6 flex items-center justify-between gap-3 text-[13px] text-muted">
+                    <div class="mt-6 flex items-center justify-between gap-3 border-t border-default pt-4 text-[13px] text-muted">
                         <div v-if="availablePlatforms(video).length" class="flex flex-wrap items-center gap-x-3 gap-y-1">
                             <span
                                 v-for="platform in availablePlatforms(video)"
@@ -87,12 +87,12 @@ function availablePlatforms(video: Video) {
                 </SiteLink>
             </div>
 
-            <div v-if="news.length" class="border-y border-default">
+            <div v-if="news.length" class="ch-panel overflow-hidden divide-y divide-default">
                 <SiteLink
                     v-for="item in news"
                     :key="item.stem"
                     :to="item.path"
-                    class="content-link group grid gap-y-1.5 border-b border-default py-5 outline-none transition-colors last:border-b-0 hover:bg-elevated/45 focus-visible:bg-elevated/45 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:grid-cols-[6.75rem_minmax(0,1fr)_1.25rem] sm:items-baseline sm:gap-x-5"
+                    class="content-link group grid gap-y-1.5 px-5 py-5 outline-none transition-colors hover:bg-elevated/60 focus-visible:bg-elevated/60 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:grid-cols-[6.75rem_minmax(0,1fr)_1.25rem] sm:items-baseline sm:gap-x-5"
                 >
                     <time :datetime="contentDate(item.date)?.toISOString()" class="font-mono text-[13px] leading-6 text-muted tabular-nums">
                         {{ contentDateText(item.date) }}
@@ -101,7 +101,7 @@ function availablePlatforms(video: Video) {
                         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                             <span
                                 v-if="item.kind"
-                                class="inline-flex shrink-0 items-center bg-primary px-2 py-0.5 text-xs font-bold text-black"
+                                class="inline-flex shrink-0 items-center rounded-xs bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground"
                             >
                                 {{ item.kind }}
                             </span>

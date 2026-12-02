@@ -32,7 +32,7 @@ onBeforeUnmount(() => clearTimeout(loadingTimer))
         <p class="sr-only" role="status" aria-live="polite">
             {{ showLoading ? '正在加载页面' : '' }}
         </p>
-        <div v-if="showLoading" class="fixed inset-x-0 top-0 z-50 h-1 bg-primary" aria-hidden="true" />
+        <div v-if="showLoading" class="fixed inset-x-0 top-0 z-50 h-0.5 bg-primary shadow-[0_0_12px_rgba(240,219,79,0.6)]" aria-hidden="true" />
         <div id="main-content" :aria-busy="isLoading" class="relative">
             <PageLoadingSkeleton v-if="showLoading && changingPage" :path="targetPath" />
             <Transition name="content-ready">

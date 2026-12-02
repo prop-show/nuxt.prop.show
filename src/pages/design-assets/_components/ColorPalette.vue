@@ -48,29 +48,32 @@ onBeforeUnmount(() => {
             </p>
         </SectionHeading>
 
-        <div class="border-y border-default">
+        <div class="ch-panel overflow-hidden divide-y divide-default">
             <button
                 v-for="color in designAssets.colors"
                 :key="color.hex"
                 type="button"
-                class="group grid w-full border-b border-default text-left outline-none transition-colors last:border-b-0 hover:bg-elevated/55 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:grid-cols-[6rem_minmax(0,1fr)_auto]"
+                class="group grid w-full text-left outline-none transition-colors hover:bg-elevated/60 focus-visible:bg-elevated/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:grid-cols-[6.5rem_minmax(0,1fr)_auto]"
                 :aria-label="`复制 ${color.name} 色值 ${color.hex}`"
                 @click="copyColor(color.hex)"
             >
                 <span
-                    class="flex min-h-20 items-end p-5 text-sm font-medium ring-1 ring-default ring-inset sm:min-h-32"
+                    class="flex min-h-20 items-end border-b border-default p-4 text-sm font-medium sm:min-h-32 sm:border-r sm:border-b-0"
                     :style="{ backgroundColor: color.hex, color: color.textColor }"
                 />
 
                 <span class="flex flex-col justify-center px-5 py-5">
-                    <span class="text-xl font-bold">{{ color.name }}</span>
+                    <span class="flex flex-wrap items-center gap-2.5">
+                        <span class="text-xl font-bold text-highlighted">{{ color.name }}</span>
+                        <span class="ch-badge text-[11px] text-muted">{{ color.channel }}</span>
+                    </span>
                     <span class="mt-2 text-sm leading-6 text-muted">{{ color.description }}</span>
-                    <span class="mt-5 text-sm tabular-nums text-dimmed">
+                    <span class="mt-4 font-mono text-xs tabular-nums text-dimmed">
                         RGB {{ color.rgb }}
                     </span>
                 </span>
 
-                <span class="flex items-center justify-between gap-6 border-t border-default px-5 py-4 text-sm font-medium tabular-nums sm:border-t-0 sm:px-5">
+                <span class="flex items-center justify-between gap-6 border-t border-default px-5 py-4 font-mono text-sm font-medium text-highlighted tabular-nums sm:border-t-0 sm:px-6">
                     {{ color.hex }}
                     <component
                         :is="copiedColor === color.hex ? IconCheck : IconCopy"

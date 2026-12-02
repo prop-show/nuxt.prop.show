@@ -31,7 +31,7 @@ const error = shallowRef<Error | null>(null)
                 v-for="index in 2"
                 :key="index"
                 class="flex items-start gap-4"
-                :class="variant === 'directory' ? 'bg-elevated/55 p-6 sm:p-7' : 'border-t border-default pt-6'"
+                :class="variant === 'directory' ? 'ch-panel p-6 sm:p-7' : 'border-t border-default pt-6'"
             >
                 <UiSkeleton class="shrink-0 rounded-sm" :class="variant === 'directory' ? 'size-18' : 'size-14'" />
                 <div class="min-w-0 flex-1 space-y-3">
@@ -87,7 +87,7 @@ const error = shallowRef<Error | null>(null)
                 v-for="creator in creators"
                 :key="creator.stem"
                 class="flex min-w-0 items-start gap-4"
-                :class="variant === 'directory' ? 'bg-elevated/55 p-6 sm:p-7' : 'border-t border-default pt-6'"
+                :class="variant === 'directory' ? 'ch-panel p-6 sm:p-7' : 'border-t border-default pt-6'"
             >
                 <CreatorAvatar :creator="creator" size="lg" class="shrink-0" :style="{ width: variant === 'directory' ? '72px' : '56px', height: variant === 'directory' ? '72px' : '56px' }" />
                 <div class="min-w-0 flex-1">

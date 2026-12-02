@@ -19,9 +19,9 @@ function isActive(to?: string) {
 </script>
 
 <template>
-    <header class="relative z-40 border-b border-default">
+    <header class="sticky top-0 z-40 border-b border-default bg-default/90 backdrop-blur-md">
         <div class="flex min-h-18 items-center gap-4">
-            <SiteLink to="/" aria-label="Prop.show — 首页" class="flex shrink-0 items-center gap-2.5 outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <SiteLink to="/" aria-label="Prop.show — 首页" class="flex shrink-0 items-center gap-2.5 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <span class="flex size-9 items-center justify-center">
                     <img
                         src="/prop-light-transparent.svg" alt=""
@@ -45,10 +45,15 @@ function isActive(to?: string) {
                     :key="link.label"
                     :to="link.to"
                     :aria-current="isActive(link.to) ? 'page' : undefined"
-                    class="flex min-h-11 items-center px-3 text-sm font-medium outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring lg:px-4"
-                    :class="isActive(link.to) ? 'font-bold text-highlighted underline decoration-primary decoration-2 underline-offset-8' : 'text-muted'"
+                    class="relative flex min-h-11 items-center rounded-sm px-3 text-sm font-medium outline-none transition-colors hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring lg:px-4"
+                    :class="isActive(link.to) ? 'font-bold text-highlighted' : 'text-muted'"
                 >
                     {{ link.label }}
+                    <span
+                        v-if="isActive(link.to)"
+                        class="pointer-events-none absolute inset-x-3 bottom-0 h-0.5 bg-primary lg:inset-x-4"
+                        aria-hidden="true"
+                    />
                 </SiteLink>
             </nav>
 

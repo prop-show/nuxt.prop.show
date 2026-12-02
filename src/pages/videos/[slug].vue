@@ -54,7 +54,7 @@ watch(() => props.video?.path, () => {
                 <UiSkeleton class="h-6 w-full" />
                 <UiSkeleton class="h-6 w-3/4" />
             </div>
-            <div class="mt-6 space-y-4 bg-elevated/55 p-6 sm:p-7">
+            <div class="ch-panel mt-6 space-y-4 p-6 sm:p-7">
                 <UiSkeleton class="h-7 w-24" />
                 <div class="flex flex-wrap gap-3">
                     <UiSkeleton class="h-12 w-full sm:w-44" />
@@ -82,7 +82,7 @@ watch(() => props.video?.path, () => {
 
                 <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[13px] text-muted">
                     <div class="flex flex-wrap items-center gap-x-2.5 gap-y-2">
-                        <span class="bg-elevated px-2 py-0.5 font-mono font-semibold text-highlighted tabular-nums">{{ videoNumberLabel(video) }}</span>
+                        <span class="ch-badge font-semibold text-highlighted">{{ videoNumberLabel(video) }}</span>
                         <template v-if="video.date">
                             <span aria-hidden="true">·</span>
                             <time :datetime="contentDate(video.date)?.toISOString()" class="font-mono tabular-nums">{{ contentDateText(video.date) }}</time>
@@ -117,7 +117,7 @@ watch(() => props.video?.path, () => {
                     {{ video.description }}
                 </p>
 
-                <section v-if="Object.values(video.platforms || {}).some(Boolean) || video.repository" class="mt-6 space-y-4 bg-elevated/55 p-6 sm:p-7">
+                <section v-if="Object.values(video.platforms || {}).some(Boolean) || video.repository" class="ch-panel mt-6 space-y-4 p-6 sm:p-7">
                     <template v-if="Object.values(video.platforms || {}).some(Boolean)">
                         <h2 class="text-lg leading-[1.4] font-bold lg:text-xl">
                             观看完整视频
@@ -144,7 +144,7 @@ watch(() => props.video?.path, () => {
             <section v-if="isYisiSeries || hasBody" class="my-10 space-y-8">
                 <div
                     v-if="isYisiSeries && seriesContext"
-                    class="bg-elevated/55 p-5 sm:p-6"
+                    class="ch-panel p-5 sm:p-6"
                 >
                     <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                         <div class="min-w-0">
@@ -227,7 +227,7 @@ watch(() => props.video?.path, () => {
                 </article>
             </section>
 
-            <nav aria-label="相邻节目" class="mb-20 grid border-y border-default" :class="[previousVideo && nextVideo ? 'md:grid-cols-2' : '', !(isYisiSeries || hasBody) && 'mt-10']">
+            <nav aria-label="相邻节目" class="ch-panel mb-20 grid overflow-hidden" :class="[previousVideo && nextVideo ? 'md:grid-cols-2' : '', !(isYisiSeries || hasBody) && 'mt-10']">
                 <SiteLink
                     v-if="previousVideo"
                     :to="previousVideo.path"

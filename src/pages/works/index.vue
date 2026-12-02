@@ -26,7 +26,7 @@ defineProps<Props>()
                     <UiSkeleton class="h-4 w-24" />
                 </div>
                 <div class="grid gap-5 md:grid-cols-2">
-                    <div v-for="index in 4" :key="index" class="flex flex-col justify-between bg-elevated/55 p-6 sm:p-7">
+                    <div v-for="index in 4" :key="index" class="ch-panel flex flex-col justify-between p-6 sm:p-7">
                         <div class="min-w-0">
                             <UiSkeleton class="h-4 w-16" />
                             <UiSkeleton class="mt-2 h-7 w-3/5" />

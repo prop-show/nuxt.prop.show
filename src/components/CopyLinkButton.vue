@@ -34,7 +34,7 @@ onBeforeUnmount(() => clearTimeout(timer))
     <span class="inline-flex items-center">
         <button
             type="button"
-            class="motion-button inline-flex min-h-9 items-center gap-1.5 px-2 text-[13px] text-muted outline-none transition-colors hover:bg-elevated/60 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
+            class="motion-button inline-flex min-h-9 items-center gap-1.5 rounded-sm border border-transparent px-2.5 text-[13px] text-muted outline-none transition-colors hover:border-default hover:bg-elevated/70 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
             :class="{ 'text-primary font-medium': copied }"
             :aria-label="copied ? '已复制当前页面链接' : '复制当前页面链接'"
             @click="copyCurrentUrl"

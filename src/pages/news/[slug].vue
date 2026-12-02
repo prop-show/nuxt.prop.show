@@ -48,7 +48,7 @@ const backTo = useArchiveBack('/news')
                     <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
                         <span
                             v-if="letter.kind"
-                            class="inline-flex items-center bg-primary px-2 py-0.5 text-xs font-bold text-black"
+                            class="inline-flex items-center rounded-xs bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground"
                         >
                             {{ letter.kind }}
                         </span>
@@ -79,7 +79,7 @@ const backTo = useArchiveBack('/news')
             <nav
                 v-if="previousNews || nextNews"
                 aria-label="相邻速报"
-                class="mb-12 grid border-y border-default"
+                class="ch-panel mb-12 grid overflow-hidden"
                 :class="previousNews && nextNews ? 'md:grid-cols-2' : ''"
             >
                 <SiteLink
@@ -94,7 +94,7 @@ const backTo = useArchiveBack('/news')
                     </div>
                     <div class="mt-3">
                         <div class="flex items-center gap-2 font-mono text-xs tabular-nums text-muted">
-                            <span v-if="previousNews.kind" class="bg-primary px-1.5 py-0.5 font-sans text-[11px] font-bold text-black">
+                            <span v-if="previousNews.kind" class="rounded-xs bg-primary px-1.5 py-0.5 font-sans text-[11px] font-bold text-primary-foreground">
                                 {{ previousNews.kind }}
                             </span>
                             <span>{{ contentDateText(previousNews.date) }}</span>
@@ -118,7 +118,7 @@ const backTo = useArchiveBack('/news')
                     <div class="mt-3">
                         <div class="flex items-center justify-end gap-2 font-mono text-xs tabular-nums text-muted">
                             <span>{{ contentDateText(nextNews.date) }}</span>
-                            <span v-if="nextNews.kind" class="bg-primary px-1.5 py-0.5 font-sans text-[11px] font-bold text-black">
+                            <span v-if="nextNews.kind" class="rounded-xs bg-primary px-1.5 py-0.5 font-sans text-[11px] font-bold text-primary-foreground">
                                 {{ nextNews.kind }}
                             </span>
                         </div>

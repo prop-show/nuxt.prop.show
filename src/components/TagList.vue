@@ -20,14 +20,14 @@ const visible = computed(() => props.limit ? (props.tags || []).slice(0, props.l
             <SiteLink
                 v-if="linkBase"
                 :to="{ path: linkBase, query: { tag } }"
-                class="inline-flex items-center bg-elevated/60 text-toned outline-none transition-colors hover:bg-elevated hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
+                class="inline-flex items-center rounded-sm border border-default bg-elevated/70 text-toned outline-none transition-colors hover:border-accented hover:bg-elevated hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring"
                 :class="size === 'md' ? 'min-h-8 px-2.5 py-1 text-sm' : 'px-2 py-0.5 text-[13px]'"
             >
                 # {{ tag }}
             </SiteLink>
             <span
                 v-else
-                class="bg-elevated/60 text-toned"
+                class="rounded-sm border border-default bg-elevated/70 text-toned"
                 :class="size === 'md' ? 'px-2.5 py-1 text-sm' : 'px-2 py-0.5 text-[13px]'"
             >
                 {{ tag }}

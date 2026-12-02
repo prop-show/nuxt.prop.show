@@ -38,7 +38,7 @@ function pageLink(page: number) {
 
         <Pagination class="mx-0 w-auto" :page="page" :total="total" :items-per-page="pageSize" :sibling-count="1" show-edges aria-label="内容分页">
             <PaginationContent v-slot="{ items }" class="flex flex-wrap items-center justify-center gap-1">
-                <PaginationFirst as-child class="hidden size-11 items-center justify-center text-muted outline-none transition-colors hover:bg-elevated/60 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-35 sm:inline-flex" aria-label="首页">
+                <PaginationFirst as-child class="hidden size-11 items-center justify-center rounded-md border border-transparent text-muted outline-none transition-colors hover:border-default hover:bg-card hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-35 sm:inline-flex" aria-label="首页">
                     <component
                         :is="page === 1 ? 'button' : SiteLink"
                         preserve-scroll
@@ -50,7 +50,7 @@ function pageLink(page: number) {
                         <IconChevronsLeft aria-hidden="true" class="size-4" />
                     </component>
                 </PaginationFirst>
-                <PaginationPrevious as-child class="inline-flex size-11 items-center justify-center text-muted outline-none transition-colors hover:bg-elevated/60 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-35" aria-label="上一页">
+                <PaginationPrevious as-child class="inline-flex size-11 items-center justify-center rounded-md border border-transparent text-muted outline-none transition-colors hover:border-default hover:bg-card hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-35" aria-label="上一页">
                     <component
                         :is="page === 1 ? 'button' : SiteLink"
                         preserve-scroll
@@ -68,8 +68,8 @@ function pageLink(page: number) {
                         v-if="item.type === 'page'"
                         as-child
                         :value="item.value"
-                        class="inline-flex size-11 items-center justify-center font-mono text-sm tabular-nums outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
-                        :class="item.value === page ? 'bg-primary font-bold text-black' : 'text-muted hover:bg-elevated/60 hover:text-highlighted'"
+                        class="inline-flex size-11 items-center justify-center rounded-md font-mono text-sm tabular-nums outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
+                        :class="item.value === page ? 'bg-primary font-bold text-primary-foreground' : 'border border-transparent text-muted hover:border-default hover:bg-card hover:text-highlighted'"
                         :aria-label="`第 ${item.value} 页`"
                     >
                         <SiteLink :to="pageLink(item.value)" preserve-scroll :aria-current="item.value === page ? 'page' : undefined">
@@ -80,7 +80,7 @@ function pageLink(page: number) {
                         <IconDots aria-hidden="true" class="size-4" />
                     </PaginationEllipsis>
                 </template>
-                <PaginationNext as-child class="inline-flex size-11 items-center justify-center text-muted outline-none transition-colors hover:bg-elevated/60 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-35" aria-label="下一页">
+                <PaginationNext as-child class="inline-flex size-11 items-center justify-center rounded-md border border-transparent text-muted outline-none transition-colors hover:border-default hover:bg-card hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-35" aria-label="下一页">
                     <component
                         :is="page === totalPages ? 'button' : SiteLink"
                         preserve-scroll
@@ -93,7 +93,7 @@ function pageLink(page: number) {
                         <IconChevronRight aria-hidden="true" class="size-4" />
                     </component>
                 </PaginationNext>
-                <PaginationLast as-child class="hidden size-11 items-center justify-center text-muted outline-none transition-colors hover:bg-elevated/60 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-35 sm:inline-flex" aria-label="末页">
+                <PaginationLast as-child class="hidden size-11 items-center justify-center rounded-md border border-transparent text-muted outline-none transition-colors hover:border-default hover:bg-card hover:text-highlighted focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-35 sm:inline-flex" aria-label="末页">
                     <component
                         :is="page === totalPages ? 'button' : SiteLink"
                         preserve-scroll

@@ -36,15 +36,15 @@ function profileLabel(href: string) {
             </div>
         </SectionHeading>
 
-        <div v-if="works.length" class="grid gap-5 md:grid-cols-3">
+        <div v-if="works.length" class="grid gap-4 md:grid-cols-3">
             <SiteLink
                 v-for="work in works"
                 :key="work.stem"
                 :to="work.path"
-                class="studio-card group flex min-w-0 flex-col justify-between bg-elevated/55 p-6 outline-none hover:bg-elevated focus-visible:ring-2 focus-visible:ring-ring"
+                class="studio-card group flex min-w-0 flex-col justify-between p-5 outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-6"
             >
                 <div>
-                    <p class="text-[13px] text-muted">
+                    <p class="text-[13px] font-medium text-primary">
                         {{ work.type }}
                     </p>
                     <h3 class="mt-2 text-lg leading-[1.4] font-bold text-highlighted transition-colors group-hover:text-primary">
@@ -55,7 +55,7 @@ function profileLabel(href: string) {
                     </p>
                 </div>
 
-                <div class="mt-6 flex items-center justify-between gap-3 pt-2">
+                <div class="mt-6 flex items-center justify-between gap-3 border-t border-default pt-4">
                     <div v-if="creatorsByKey.get(work.author)" class="flex min-w-0 items-center gap-2">
                         <CreatorAvatar :creator="creatorsByKey.get(work.author)!" size="xs" class="shrink-0" />
                         <span class="truncate text-[13px] text-muted">{{ creatorsByKey.get(work.author)!.name }}</span>
@@ -75,11 +75,11 @@ function profileLabel(href: string) {
                 </p>
             </div>
 
-            <div class="grid gap-6 sm:grid-cols-2 sm:gap-8">
+            <div class="grid gap-4 sm:grid-cols-2">
                 <article
                     v-for="creator in creators"
                     :key="creator.stem"
-                    class="flex min-w-0 items-center justify-between gap-4"
+                    class="ch-panel flex min-w-0 items-center justify-between gap-4 p-4"
                 >
                     <div class="flex min-w-0 items-center gap-3.5">
                         <CreatorAvatar :creator="creator" size="md" class="shrink-0" />

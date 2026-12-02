@@ -163,7 +163,7 @@ onBeforeUnmount(() => {
         <nav
             v-if="toc && headings.length >= 3"
             aria-label="本文目录"
-            class="mb-8 border-l-2 border-primary bg-elevated/45 px-5 py-4"
+            class="ch-panel mb-8 border-l-[3px] border-l-primary px-5 py-4"
         >
             <button
                 type="button"
@@ -201,7 +201,7 @@ onBeforeUnmount(() => {
             </ol>
         </nav>
 
-        <div class="prose prose-neutral max-w-none text-base leading-8 sm:text-lg sm:leading-9 dark:prose-invert prose-headings:font-bold prose-h1:text-2xl prose-h2:text-2xl prose-h3:text-xl prose-h4:text-lg prose-a:text-primary prose-a:underline-offset-4 prose-a:decoration-current/40 hover:prose-a:decoration-current prose-pre:rounded-none prose-code:before:content-none prose-code:after:content-none">
+        <div class="prose prose-neutral max-w-none text-base leading-8 sm:text-lg sm:leading-9 dark:prose-invert prose-headings:font-bold prose-h1:text-2xl prose-h2:text-2xl prose-h3:text-xl prose-h4:text-lg prose-a:text-primary prose-a:underline-offset-4 prose-a:decoration-current/40 hover:prose-a:decoration-current prose-code:before:content-none prose-code:after:content-none">
             <div ref="proseRef" v-html="value.html" />
         </div>
 

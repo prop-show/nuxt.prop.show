@@ -44,7 +44,7 @@ const news = computed(() => path.startsWith('/news/'))
                     </div>
                 </div>
 
-                <section class="mt-6 bg-elevated/55 p-6" :class="video ? 'space-y-4 sm:p-7' : 'flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'">
+                <section class="ch-panel mt-6 p-6" :class="video ? 'space-y-4 sm:p-7' : 'flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'">
                     <div class="flex items-center" :class="video ? 'h-[1.575rem] lg:h-7' : 'h-6'">
                         <UiSkeleton class="h-[1.125rem]" :class="video ? 'w-28 lg:h-5' : 'w-32'" />
                     </div>

@@ -20,12 +20,12 @@ defineProps<{
             </span>
         </SectionHeading>
 
-        <div class="border-y border-default">
+        <div class="ch-panel overflow-hidden divide-y divide-default">
             <SiteLink
                 v-for="item in news"
                 :key="item.stem"
                 :to="item.path"
-                class="content-link group grid gap-y-2 border-b border-default py-6 outline-none transition-colors last:border-b-0 hover:bg-elevated/45 focus-visible:bg-elevated/45 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:grid-cols-[7.5rem_minmax(0,1fr)_1.25rem] sm:items-baseline sm:gap-x-6 sm:py-7"
+                class="content-link group grid gap-y-2 px-5 py-6 outline-none transition-colors hover:bg-elevated/60 focus-visible:bg-elevated/60 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:grid-cols-[7.5rem_minmax(0,1fr)_1.25rem] sm:items-baseline sm:gap-x-6 sm:px-6 sm:py-7"
             >
                 <time :datetime="contentDate(item.date)?.toISOString()" class="font-mono text-[13px] leading-6 text-muted tabular-nums">
                     {{ contentDateText(item.date) }}
@@ -35,7 +35,7 @@ defineProps<{
                     <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                         <span
                             v-if="item.kind"
-                            class="inline-flex shrink-0 items-center bg-primary px-2 py-0.5 text-xs font-bold text-black"
+                            class="inline-flex shrink-0 items-center rounded-xs bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground"
                         >
                             {{ item.kind }}
                         </span>

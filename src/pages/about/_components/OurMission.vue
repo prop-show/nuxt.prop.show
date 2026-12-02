@@ -34,9 +34,9 @@ const missions = [
             </p>
         </div>
 
-        <dl class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-            <div v-for="mission in missions" :key="mission.title" class="border-t border-default pt-5">
-                <span class="font-mono text-xs text-muted tabular-nums">{{ mission.number }}</span>
+        <dl class="grid gap-4 sm:grid-cols-2">
+            <div v-for="mission in missions" :key="mission.title" class="ch-panel p-5 sm:p-6">
+                <span class="font-mono text-xs text-primary tabular-nums">{{ mission.number }}</span>
                 <dt class="mt-2 text-lg leading-7 font-bold text-highlighted">
                     {{ mission.title }}
                 </dt>

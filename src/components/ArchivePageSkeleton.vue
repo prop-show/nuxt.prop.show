@@ -9,7 +9,7 @@ defineProps<{ path: string }>()
             <UiSkeleton class="h-4 w-64 max-w-full" />
         </div>
         <div v-if="path === '/videos'">
-            <div class="mb-6 bg-elevated/55 px-5 py-3.5">
+            <div class="ch-panel mb-6 px-5 py-3.5">
                 <UiSkeleton class="h-5 w-72 max-w-full" />
             </div>
             <div class="flex min-h-11 flex-wrap items-center justify-between gap-4 border-b border-default">
@@ -31,7 +31,7 @@ defineProps<{ path: string }>()
             </div>
 
             <div v-if="path === '/works'" class="grid gap-5 md:grid-cols-2">
-                <div v-for="card in 4" :key="card" class="flex flex-col justify-between bg-elevated/55 p-6 sm:p-7">
+                <div v-for="card in 4" :key="card" class="ch-panel flex flex-col justify-between p-6 sm:p-7">
                     <div>
                         <UiSkeleton class="h-4 w-16" />
                         <UiSkeleton class="mt-2 h-7 w-3/5" />
@@ -54,11 +54,11 @@ defineProps<{ path: string }>()
                 </div>
             </div>
 
-            <div v-else class="border-y border-default">
+            <div v-else class="ch-panel overflow-hidden">
                 <div
                     v-for="row in 4"
                     :key="row"
-                    class="grid gap-y-2 border-b border-default py-7 last:border-0"
+                    class="grid gap-y-2 border-b border-default px-5 py-6 last:border-0 sm:px-6 sm:py-7"
                     :class="path === '/videos' ? 'gap-x-6 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:items-start' : 'sm:grid-cols-[7.5rem_minmax(0,1fr)_1.25rem] sm:items-baseline sm:gap-x-6'"
                 >
                     <div v-if="path === '/videos'" class="flex items-baseline gap-1.5 sm:flex-col sm:gap-1 sm:pt-0.5">
@@ -89,7 +89,7 @@ defineProps<{ path: string }>()
             <div class="mt-8 flex flex-col items-center justify-between gap-4 border-t border-default pt-5 sm:flex-row">
                 <UiSkeleton class="h-4 w-24" />
                 <div class="flex items-center gap-1">
-                    <UiSkeleton v-for="page in 5" :key="page" class="size-11 rounded-none" />
+                    <UiSkeleton v-for="page in 5" :key="page" class="size-11 rounded-md" />
                 </div>
             </div>
         </div>
