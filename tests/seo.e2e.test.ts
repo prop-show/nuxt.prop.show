@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { devPort } from '@/config'
-import { pageSize, videos } from '@/content'
+import { devPort, ogImage } from '@/config'
+import { news, pageSize, videos, works } from '@/content'
 
 // Needs a running server: pnpm dev, or pnpm build && pnpm preview.
 const base = process.env.SEO_BASE_URL ?? `http://localhost:${devPort}`
@@ -72,26 +72,35 @@ describe('seo', () => {
     })
 
     it('keeps API and asset 404s out of the Vue error page', async () => {
-        for (const path of ['/api/seo-check-missing', '/seo-check-missing.js']) {
+        for (const path of ['/api/seo-check-missing', '/seo-check-missing.js', '/og/videos/seo-check-missing.png']) {
             const response = await fetch(`${base}${path}`, { headers: { accept: 'text/html' } })
             expect(response.status).toBe(404)
             expect(await response.text()).not.toContain('__VOID_PAGE_DATA__')
         }
     })
 
-    it('serves a Takumi PNG for each share image URL', async () => {
-        for (const path of ['/', '/videos?page=2', '/videos/npm-supply-chain-simple-defense', '/news', '/works', '/about']) {
-            const html = await read(path)
-            const image = html.match(/<meta property="og:image" content="([^"]+)"/)![1]!
-            const response = await fetch(new URL(new URL(image).pathname, base))
-            expect(response.status).toBe(200)
-            expect(response.headers.get('content-type')).toContain('image/png')
-            const bytes = new Uint8Array(await response.arrayBuffer())
-            expect([...bytes.slice(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10])
-            const view = new DataView(bytes.buffer)
-            expect(view.getUint32(16)).toBe(1200)
-            expect(view.getUint32(20)).toBe(630)
-        }
+    it.each([
+        '/',
+        '/about',
+        '/design-assets',
+        '/series/yisi',
+        '/videos?page=2',
+        '/videos/npm-supply-chain-simple-defense',
+        '/news',
+        news[0]!.path,
+        '/works',
+        works[0]!.path,
+    ])('serves the share PNG for %s', async (path) => {
+        const html = await read(path)
+        const image = html.match(/<meta property="og:image" content="([^"]+)"/)![1]!
+        const response = await fetch(new URL(new URL(image).pathname, base))
+        expect(response.status).toBe(200)
+        expect(response.headers.get('content-type')).toContain('image/png')
+        const bytes = new Uint8Array(await response.arrayBuffer())
+        expect([...bytes.slice(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10])
+        const view = new DataView(bytes.buffer)
+        expect(view.getUint32(16)).toBe(ogImage.width)
+        expect(view.getUint32(20)).toBe(ogImage.height)
     })
 
     it('serves sitemap, RSS and robots', async () => {

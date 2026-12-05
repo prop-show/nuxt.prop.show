@@ -7,10 +7,8 @@
         "node": ">=24.21.0"
     },
     "scripts": {
-        "build": "pnpm generate:og && vite build",
-        "generate:og": "node scripts/generate-og.ts",
+        "build": "vite build",
         "dev": "vite",
-        "dev:seo": "pnpm generate:og && vite",
         "fetch:videos": "node scripts/fetch-videos.ts",
         "preview": "vite preview",
         "postinstall": "simple-git-hooks",
@@ -29,7 +27,7 @@
         "@iconify-json/lucide": "^1.2.157",
         "@iconify-json/tabler": "^1.2.46",
         "@tabler/icons-vue": "^3.52.0",
-        "@void/vue": "1.12.0",
+        "@void/vue": "1.13.1",
         "@vueuse/core": "^15.0.0",
         "class-variance-authority": "^0.7.1",
         "cn": "^0.5.2",
@@ -43,10 +41,8 @@
     },
     "devDependencies": {
         "@antfu/eslint-config": "^9.5.1",
-        "@fontsource-variable/noto-sans-sc": "5.3.1",
         "@tailwindcss/typography": "^0.5.20",
         "@tailwindcss/vite": "^4.3.5",
-        "@takumi-rs/core": "2.16.3",
         "@types/node": "^24.19.2",
         "eslint": "^10.15.0",
         "nano-staged": "^1.0.2",
@@ -59,7 +55,7 @@
         "unplugin-vue-components": "^32.1.0",
         "vite": "^8.3.8",
         "vitest": "^5.1.1",
-        "void": "1.12.0",
+        "void": "1.13.1",
         "vue-tsc": "^3.3.14",
         "wrangler": "^4.165.0"
     },
