@@ -6,7 +6,7 @@ prop.show 由前端开发者共同维护，分享真实项目里的实践、工�
 
 ## 技术栈
 
-Void 1.1.11 + Vue 3 + shadcn-vue + Tailwind CSS 4，部署到 Cloudflare Workers。界面组件通过官方 `shadcn-vue` CLI 安装至 `src/components/ui/`，业务组件优先使用 `src/components/ui/` 中的 shadcn-vue 组件；shadcn-vue 已提供的组件不在业务层直接使用 Reka UI。新增或更新组件通过官方 CLI（例如 `pnpm dlx shadcn-vue@latest add pagination`），不手写替代实现。底层交互基于 Reka UI；`components.json` 配置组件与工具路径。Tailwind、Vue 自动导入和组件注册使用独立 Vite 插件。页面通过 Void 的 loader 与 head 在请求时生成 HTML，分页、筛选走查询参数（例如 `/videos?page=2&category=编程技巧`）。仓库只有 Void 实现，没有 Nuxt 应用或迁移备份。
+Void 1.13.1 + Vue 3 + shadcn-vue + Tailwind CSS 4，部署到 Cloudflare Workers。界面组件通过官方 `shadcn-vue` CLI 安装至 `src/components/ui/`，业务组件优先使用 `src/components/ui/` 中的 shadcn-vue 组件；shadcn-vue 已提供的组件不在业务层直接使用 Reka UI。新增或更新组件通过官方 CLI（例如 `pnpm dlx shadcn-vue@latest add pagination`），不手写替代实现。底层交互基于 Reka UI；`components.json` 配置组件与工具路径。Tailwind、Vue 自动导入和组件注册使用独立 Vite 插件。页面通过 Void 的 loader 与 head 在请求时生成 HTML，分页、筛选走查询参数（例如 `/videos?page=2&category=编程技巧`）。仓库只有 Void 实现，没有 Nuxt 应用或迁移备份。
 
 内容源是 `content/` 下的 Markdown/YAML，由 Vite 插件调用 `scripts/generate-content.ts` 校验并通过 Comark、Shiki 与 `@comark/html` 渲染，通过 `virtual:prop-content` 虚拟模块直接参与打包，不生成中间文件。Worker 只打包元数据和 HTML，不在运行时解析 Markdown；浏览器只接收 loader 返回的数据，列表不包含正文。`::note`、`::alert`、`::poetry` 内容块保留语义样式，代码块支持明暗主题语法高亮。**新增或修改内容后需要重新构建部署。**
 
@@ -58,6 +58,7 @@ tests/            # vitest：内容、Markdown、端点和在线 SEO 校验
 - `/videos`、`/news`、`/works`：查询参数分页与筛选，每页条数统一由 `src/config.ts` 的 `contentConfig.pageSize` 配置（`src/content.ts` 导出供内容模块使用）
 - `/videos/:slug`、`/news/:slug`、`/works/:slug`
 - `/rss.xml`、`/robots.txt`、`/sitemap.xml`
+- `/og/index.png`、`/og/<页面路径>.png`
 - `/*/page/:n` → `/*?page=n` 的 301 重定向，`www.prop.show` → `prop.show` 的 301
 
 ## 开发与验证
@@ -70,7 +71,7 @@ pnpm dev            # vite --port 4399
 pnpm typecheck      # vue-tsc --noEmit
 pnpm lint           # eslint，pnpm lint:fix 自动修复
 pnpm test           # vitest：内容索引、Markdown 渲染/安全过滤、RSS/robots/sitemap
-pnpm build          # 生成 OG 图片 + vite build
+pnpm build          # vite build
 pnpm preview        # vite preview --port 4399
 pnpm fetch:videos   # 抓取 B 站/YouTube 已发布视频到 .video-list/（已 gitignore）
 ```
@@ -92,9 +93,9 @@ SEO_BASE_URL=http://localhost:4400 pnpm check:seo
 
 ### Open Graph 图片
 
-`pnpm generate:og` 使用 Takumi 的 Node 原生渲染器，为固定页面及每篇视频、速报、作品生成 1200×630 PNG，输出到 `public/og/`（不提交）。`pnpm dev` 和 `pnpm build` 自动执行生成，Cloudflare 只分发静态图片，不加载 Takumi、字体或 WASM。字体来自开发依赖 `@fontsource-variable/noto-sans-sc`（约 4.9 MB）的 Noto Sans SC 可变字体，使用 900 字重，构建不需要请求远程字体。
+`src/routes/og/[...path].ts` 通过 Void 的 `OgImageResponse` 按需渲染 1200×630 PNG，覆盖固定页面、系列及视频、速报、作品详情。分享卡沿用白底、品牌标志与黄色强调线。开发和本地预览使用 Chromium，首次渲染会按需下载。部署到 Cloudflare 后由 Void 自动添加的 `BROWSER` 绑定使用 Browser Run，图片在边缘缓存 24 小时。[Void 的 OG 图片指南](https://void.cloud/guide/og-images)
 
-`src/utils/seo.ts` 自动输出绝对地址的 `og:image`、尺寸、alt 和 Twitter 大图信息；分页、筛选共用对应栏目的图片。图片标题或内容修改后运行 `pnpm generate:og`（开发热更新不会重新生成图片）。添加固定页面时同步维护 `scripts/generate-og.ts` 的页面清单。图片仅生成暗色黄黑版式，使用深色底、浅色标题与黄色品牌区，便于社交平台一致展示。
+`src/utils/seo.ts` 输出分享图片的绝对地址、尺寸、alt 和 Twitter 大图信息。分页和筛选共用对应栏目的图片。新增固定页面时同步维护图片路由的页面清单。如果本地仍有旧版生成的 `public/og/`，先移出 `public/`，避免静态 PNG 覆盖图片路由。
 
 `pnpm fetch:videos` 支持 `HTTPS_PROXY` / `HTTP_PROXY` 环境变量；抓取失败会跳过对应来源并输出警告。抓取结果只落在 `.video-list/`，不会自动写入 `content/videos/`。
 
@@ -108,7 +109,7 @@ pnpm deploy
 
 `void.config.ts` 使用 Worker 名 `nuxt-prop-show`，兼容日期 `2026-10-18`、`nodejs_compat`；显式保留现有 `prop.show`、`www.prop.show` 自定义域名，以及已启用的 `workers_dev`、`preview_urls`。这些值需与 Cloudflare 当前配置保持一致，否则 Void 可能拒绝接管控制台管理的路由和可见性。首次部署需要登录并选择 Cloudflare 账户；`void deploy` 会构建、创建或更新远程资源并发布。不要把 `dist/client` 单独当完整站点部署。
 
-带 `void.lock.json` 资源记录时保留并提交；当前项目没有资源绑定，所以该文件不存在。Void 生成的 `.void/`、`.void-wrangler.jsonc`、`dist/` 和 `.wrangler/` 都不提交。
+带 `void.lock.json` 资源记录时保留并提交。Void 生成的 `.void/`、`.void-wrangler.jsonc`、`dist/` 和 `.wrangler/` 都不提交。
 
 ### 分支预览
 
